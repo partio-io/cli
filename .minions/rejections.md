@@ -885,3 +885,11 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3244`
 - reason: `irrelevant`
 - note: Reads an `agent_help` flag from Entire's plugin manifest and names those plugins in `entire agent-help`. Partio has no plugin system and no agent-help command; cmd/partio holds clean, cleanup-sessions, disable, doctor, enable, explain, hook, prune, reset, resume, rewind, status and version.
+
+## Treat untracked files a late-joined session wrote before its first turn start as new, not pre-existing
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3245`
+- reason: `irrelevant`
+- note: Fixes Entire's turn-start baseline of untracked files, which feeds its `files_touched` list and drops files that a session already running wrote before the repo saw its first prompt. Partio keeps no such baseline: it has no agent turn hooks, only the git pre-commit, post-commit and pre-push hooks in internal/hooks, and post-commit takes the checkpoint's files from the commit itself (`git.DiffNameOnly` in internal/hooks/postcommit.go). A grep for untracked, files_touched, UserPromptSubmit or baseline over the Go tree finds no such logic, so no file can be lost this way.
