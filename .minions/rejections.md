@@ -893,3 +893,23 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3245`
 - reason: `irrelevant`
 - note: Fixes Entire's turn-start baseline of untracked files, which feeds its `files_touched` list and drops files that a session already running wrote before the repo saw its first prompt. Partio keeps no such baseline: it has no agent turn hooks, only the git pre-commit, post-commit and pre-push hooks in internal/hooks, and post-commit takes the checkpoint's files from the commit itself (`git.DiffNameOnly` in internal/hooks/postcommit.go). A grep for untracked, files_touched, UserPromptSubmit or baseline over the Go tree finds no such logic, so no file can be lost this way.
+
+## Stop `partio doctor` with one "not a git repository" error instead of running every repository check outside a repository
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3246 and entireio-cli-pulls #3247`
+- reason: `premise-failed`
+- claim: `partio doctor` runs its repository checks when it is started outside a git repository, so each check fails with its own wrapped git error [evidence: `cmd/partio/doctor.go` (`runDoctor`)]
+- verdict: `fails`
+- found: `runDoctor` starts with `repoRoot, err := git.RepoRoot()` and returns `fmt.Errorf("must be run inside a git repository")` before any check runs. A probe build of the binary run with `partio doctor` in an empty temp directory printed the single line `must be run inside a git repository` and exited 1. Partio already behaves the way the fix makes Entire behave. The fix also keeps a per-user config check running outside a repo, and Partio's doctor has no such check (it checks only `.partio/`, the three hooks and the checkpoint branch).
+
+## Fail visibly, and withhold checkpoint pushes, when configured custom redaction rules compile to zero active rules
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3248`
+- reason: `premise-failed`
+- claim: Partio lets users configure custom redaction rules that are compiled at runtime and can therefore end up inactive [evidence: `internal/config/config.go` (`RedactOptions`), `internal/redact/patterns.go`]
+- verdict: `fails`
+- found: `RedactOptions` holds only `Enabled`, `EntropyThreshold` and `EntropyMinLength`; no config field takes user patterns, and `grep -rn custom internal/redact internal/config` finds nothing. Every rule in `internal/redact/patterns.go` is a built-in `regexp.MustCompile`, so no rule can fail to compile silently at runtime. There are no custom rules to go inert. User-defined rules are still only a proposal (partio-io/cli#267, open), and this check belongs with that work once it lands.
