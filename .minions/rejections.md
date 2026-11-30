@@ -913,3 +913,83 @@ this file is the only record that the idea was seen at all.
 - claim: Partio lets users configure custom redaction rules that are compiled at runtime and can therefore end up inactive [evidence: `internal/config/config.go` (`RedactOptions`), `internal/redact/patterns.go`]
 - verdict: `fails`
 - found: `RedactOptions` holds only `Enabled`, `EntropyThreshold` and `EntropyMinLength`; no config field takes user patterns, and `grep -rn custom internal/redact internal/config` finds nothing. Every rule in `internal/redact/patterns.go` is a built-in `regexp.MustCompile`, so no rule can fail to compile silently at runtime. There are no custom rules to go inert. User-defined rules are still only a proposal (partio-io/cli#267, open), and this check belongs with that work once it lands.
+
+## Strip terminal control sequences from agent provenance in the `entire experts` output
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3249`
+- reason: `irrelevant`
+- note: The pull request was closed unmerged ("wrong thing"), and it hardens Entire's `experts` command and TUI, which Partio has no counterpart for: the root command in cmd/partio/main.go registers version, enable, disable, status, _hook, doctor, reset, clean, rewind, resume, prune, cleanup-sessions, explain and sync-fork. Escape-sequence stripping of agent output in general is already proposed in partio-io/cli#849.
+
+## Make the `entire agent-help` plugin list follow real plugin delegation and stop refetching mismatched manifests
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3250`
+- reason: `irrelevant`
+- note: A follow-up to #3244 on Entire's plugin manifests, `PATH` resolution of `entire-<name>` binaries and the `agent-help` command. Partio has no plugin system and no agent-help command (see the command list in cmd/partio/main.go), so neither the shadowing rules nor the manifest backfill have anything to apply to.
+
+## Wait for a native repo to reach the control-plane directory listing in an e2e test
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3251`
+- reason: `irrelevant`
+- note: Fixes a flaky end-to-end test against Entire's hosted control plane and native git mirror. Partio has no hosted backend or control plane; it stores checkpoints on a local orphan branch and pushes it with plain git.
+
+## Ask the agent every turn to echo an `Entire-Session-Intent` line and record it in the transcript
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3252`
+- reason: `irrelevant`
+- note: The feature rests on per-turn context injection from agent lifecycle hooks: Entire writes a prompt into the agent's context at each turn start, then parses the echoed line out of its own compact transcript format. Partio installs no agent hooks and injects nothing into an agent's context; `partio _hook` dispatches only pre-commit, post-commit and pre-push (cmd/partio/hook.go), and a grep of the Go tree for UserPromptSubmit, SessionStart or additionalContext finds nothing. There is no injection point to carry the request.
+
+## Emit opt-in telemetry for completed plugin installs and add the plugin version to execution events
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3253`
+- reason: `irrelevant`
+- note: Partio has neither plugins nor telemetry: no plugin command is registered in cmd/partio/main.go, and the config in internal/config/config.go has no telemetry setting or sender.
+
+## Bump aws-actions/configure-aws-credentials from 6.3.0 to 6.3.1
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3254`
+- reason: `irrelevant`
+- note: A Dependabot bump in Entire's release and publish workflows, which deploy to AWS. Partio's workflows publish nothing to AWS, and a dependency bump in another product carries no idea.
+
+## Add an interactive `entire setup` wizard and turn bare `entire configure` into a feature toggle menu
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3255`
+- reason: `irrelevant`
+- note: Most of the menu covers what Partio does not have: checkpoint remotes and backends, plugins, skills, summary providers, review profiles, telemetry and Vercel. The part that applies, one command to see and change settings after `partio enable`, is already the open proposal partio-io/cli#157 (`partio configure`), so it was not filed again.
+
+## Inject a per-turn `<entire-anchor …/>` line into the agent context so transcript turns align with checkpoint turn IDs
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3256`
+- reason: `irrelevant`
+- note: Needs agent turn-start hooks that can write into the model context, and a per-turn `TurnID` in session state. Partio has neither: its only hooks are git's pre-commit, post-commit and pre-push (cmd/partio/hook.go), and a grep of the Go tree for TurnID, turn_id or additionalContext finds nothing. Partio takes a checkpoint per commit, not per turn, so there is no turn ID to anchor.
+
+## Keep turn anchor lines in compact transcripts and retain them through hook-context sanitization
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3257`
+- reason: `irrelevant`
+- note: The read side of #3256: it parses the anchors that #3256 injects and keeps them when Entire's Claude Code sanitizer blanks `hook_additional_context`. Partio injects no anchors and has no such sanitizer or compact transcript format; a grep of the Go tree for hook_additional_context finds nothing.
+
+## Merge a whole stack of approved trails with `entire trail merge --stack`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3258`
+- reason: `irrelevant`
+- note: Trails are Entire's hosted review and merge objects, and the flag asks Entire's API to merge a stack server-side. Partio has no trails, no hosted API and no merge command.
