@@ -993,3 +993,87 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3258`
 - reason: `irrelevant`
 - note: Trails are Entire's hosted review and merge objects, and the flag asks Entire's API to merge a stack server-side. Partio has no trails, no hosted API and no merge command.
+
+## Default repos turned on only by a global enable to the git-refs checkpoint backend
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3259`
+- reason: `irrelevant`
+- note: Picks between Entire's two checkpoint backends (the v1 branch and git-refs) through a precedence chain. Partio has one storage: the orphan branch `partio/checkpoints/v1` (internal/checkpoint/store.go `checkpointBranch`). It has no second backend to choose and no global enable.
+
+## Warn before attach confirms when Entire's server will not link a pushed commit
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3260`
+- reason: `irrelevant`
+- note: Calls Entire's hosted link-check API, which checks the commit author's verified email on an Entire account. Partio has no hosted service, no accounts and no `attach` command (cmd/partio holds none).
+
+## Attach to a teammate's git-refs checkpoint never delivers from a git-branch clone
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3271`
+- reason: `irrelevant`
+- note: A mismatch between Entire's two checkpoint backends during a migration: the write follows the checkpoint's backend and the push follows the clone's. Partio stores every checkpoint on the single branch `partio/checkpoints/v1`, and pre-push pushes that one branch, so the two cannot disagree.
+
+## Read and write checkpoint sessions by their `sessions[]` metadata path, so gapped session folders work
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3264`
+- reason: `irrelevant`
+- note: Fixes writes to checkpoints that hold many sessions in numbered folders with gaps. Partio writes one session per checkpoint, always in folder `0` (internal/checkpoint/write.go builds the tree with a single `0` entry), and never appends a session to an existing checkpoint, so there are no gaps to follow.
+
+## Resolve sharded checkpoint refs through StoredRef across case spellings, and refuse pushes built on a held checkpoint
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3263, #3265, #3266, #3267, #3268`
+- reason: `irrelevant`
+- note: All five handle Entire's git-refs backend, which keeps one ref per checkpoint in lowercase shards, and the loose/packed spelling clashes that case-insensitive disks cause, plus a pre-push refusal for "held" checkpoint versions. Partio keeps every checkpoint in the tree of one branch ref, `partio/checkpoints/v1`, so it has no per-checkpoint refs, no shard spellings and no held versions.
+
+## Replace `externalize_images` and `drop_images` with one `redaction.images` setting
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3262`
+- reason: `irrelevant`
+- note: Merges two of Entire's image-handling settings into one. Partio has no image handling in checkpoints: a grep of internal/config and internal/checkpoint for "image" finds nothing, so there are no old keys to merge.
+
+## Remove the experimental `entire experts` command
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3269`
+- reason: `irrelevant`
+- note: Deletes an Entire command and its cell routing for the hosted API. Partio has no experts command and no hosted API to route to.
+
+## Align native repo names with the Entire server (underscores, leading dot, 100 characters)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3270`
+- reason: `irrelevant`
+- note: Fixes the name grammar of Entire's hosted `repo create` and `repo clone`. Partio hosts no repositories and has no repo commands.
+
+## Redact PII inside markdown underscore emphasis while leaving snake_case identifiers intact
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3261`
+- reason: `premise-failed`
+- claim: Partio's redactor detects PII such as IP addresses, email addresses and phone numbers in transcripts [evidence: `internal/redact/patterns.go`]
+- verdict: `fails`
+- found: The `patterns` list holds secret formats only: AWS keys, GitHub tokens, generic API keys, bearer tokens, private-key headers, Slack, Stripe, SendGrid, Twilio, npm, PyPI and Google keys. With the entropy check in internal/redact/entropy.go, nothing matches an IP, an email or a phone number, so there is no PII matching for markdown emphasis to break. (Proposal #365 already asks for a PII layer.)
+
+## Make the window of `import` for past agent transcripts configurable (`--since`, `--all`)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3272`
+- reason: `premise-failed`
+- claim: Partio has a command that imports past agent transcripts into checkpoints under a fixed age window [evidence: `cmd/partio/main.go` command list, `internal/checkpoint/import.go`]
+- verdict: `fails`
+- found: cmd/partio registers no import command. The only import is `checkpoint.Import`, which copies already-made checkpoints by ID from a fetched fork branch into the local checkpoint branch (used by sync_fork). It reads no agent transcripts and applies no age window, so there is no window to make configurable.
