@@ -1077,3 +1077,69 @@ this file is the only record that the idea was seen at all.
 - claim: Partio has a command that imports past agent transcripts into checkpoints under a fixed age window [evidence: `cmd/partio/main.go` command list, `internal/checkpoint/import.go`]
 - verdict: `fails`
 - found: cmd/partio registers no import command. The only import is `checkpoint.Import`, which copies already-made checkpoints by ID from a fetched fork branch into the local checkpoint branch (used by sync_fork). It reads no agent transcripts and applies no age window, so there is no window to make configurable.
+
+## Changelog 0.13.6 bullets whose pull requests earlier runs already judged
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli 0.13.6 (#3262, #3244, #3250, #3269, #3253, #3261, #3270, #3264, #3263, #3266, #3267, #3198, #3265, #3251, #3207, #3197, #3187, #3196, #3254, #3209)`
+- reason: `irrelevant`
+- note: Each of these bullets restates a pull request that already has its own entry in this log from the pulls source. The release adds nothing new to judge for them.
+
+## Redact international phone numbers and European street lines as PII
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli 0.13.6 (#3065, #3066)`
+- reason: `premise-failed`
+- claim: Partio's redactor matches PII such as phone numbers and street addresses, so its formats can be widened [evidence: `internal/redact/patterns.go`]
+- verdict: `fails`
+- found: `patterns` is "the list of known secret formats, modelled after gitleaks rules": AWS keys, GitHub tokens, generic API keys and similar. `grep -n -i "pii\|phone\|address\|email" internal/redact/*.go` finds nothing outside tests, so there is no phone or address matching to widen. (Proposal #365 already asks for a PII layer.)
+
+## Offer to install the entire-stream plugin when `entire stream` is missing
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli 0.13.6 (#3087)`
+- reason: `irrelevant`
+- note: Concerns Entire's plugin distribution. Partio has no plugin system and no `stream` command.
+
+## Make Codex's SessionStart hook run under PowerShell on native Windows
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli 0.13.6 (#3122)`
+- reason: `irrelevant`
+- note: Fixes the agent-side hook Entire writes into Codex's config. Partio installs no agent hooks: it detects Codex with `pgrep -f codex` (internal/agent/codex/process.go) and reads `~/.codex/sessions`, so there is no SessionStart command line to fix.
+
+## Fix `git-remote-entire` fetches from servers without multi_ack or side-band, and bump dependencies
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli 0.13.6 (#3135, #3041)`
+- reason: `irrelevant`
+- note: #3135 fixes Entire's git remote helper for its hosted repositories; Partio ships no remote helper. #3041 is a dependency bump in Entire's own module.
+
+## Changelog for Entire 0.13.6
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3273`
+- reason: `irrelevant`
+- note: Adds Entire's release notes to its CHANGELOG.md; no code change. The bullets are judged above under the changelog source.
+
+## Rename the project trail description to Intent, and stop `trail watch` when the change merges or closes
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3274, #3276`
+- reason: `irrelevant`
+- note: Both change Entire's hosted trails (`entire trail create/update/watch` over its API and SSE stream). Partio has no trails, no hosted API and no change status to watch.
+
+## Bump ogen-go/ogen to 1.26.0
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3277`
+- reason: `irrelevant`
+- note: A dependency bump for Entire's OpenAPI code generator. Partio does not use ogen; its only dependencies are cobra and google/uuid.
