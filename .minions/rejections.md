@@ -1143,3 +1143,59 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3277`
 - reason: `irrelevant`
 - note: A dependency bump for Entire's OpenAPI code generator. Partio does not use ogen; its only dependencies are cobra and google/uuid.
+
+## Keep turn anchors in stored and converted transcripts (re-opened against main)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3278`
+- reason: `irrelevant`
+- note: The same commits as #3257, re-opened because that PR merged into a side branch; this log already skipped #3257 and #3256. Partio injects no turn anchors through agent hooks and has no stored-transcript sanitizer or compact transcript format to carry them.
+
+## Fall back to `ssh-keygen -U` when checkpoint commits are signed with an SSH key type x/crypto cannot parse
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3279`
+- reason: `irrelevant`
+- note: Partio does not sign checkpoint commits. Every `commit-tree` call (internal/checkpoint/write.go, init_branch.go, prune.go, import.go) passes only a tree, a parent and `-m`, and no Go file reads `user.signingKey` or runs `ssh-keygen`, so there is no in-process signer to fall back from.
+
+## Shorten the per-prompt session-intent instruction and show it in `status`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3280`
+- reason: `irrelevant`
+- note: Tunes the text Entire injects into every prompt to make the agent echo an `Entire-Session-Intent` line. Partio injects nothing into agent prompts and has no session-intent setting; a grep of the Go tree for SessionIntent and session_intent finds nothing.
+
+## Use Git's historical filename when `why` and `blame` pick a line's agent session after a rename
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3281`
+- reason: `irrelevant`
+- note: Fixes Entire's line-level `why` and `blame` commands, which parse `git blame --line-porcelain`. Partio has no line-level lookup: its commands are enable, disable, status, rewind, resume, explain (by checkpoint ID), prune, clean, cleanup, reset, sync-fork, doctor and version, and no non-test Go file mentions blame.
+
+## Take the `dispatch --local` fallback subject from the in-window commit
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3282`
+- reason: `irrelevant`
+- note: Fixes Entire's `dispatch` recap generator. Partio has no dispatch or recap command (see cmd/partio).
+
+## Use the shared trail status type in `trail watch`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3283`
+- reason: `irrelevant`
+- note: A refactor of Entire's hosted trail watcher. Partio has no trails.
+
+## Pass coding agents' session markers through the plugin environment allowlist
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3284`
+- reason: `irrelevant`
+- note: Widens the env allowlist Entire applies when it runs external plugin commands such as `entire stream`. Partio has no plugin or external-command mechanism and no env filter; a grep of the Go tree for plugin and CLAUDECODE finds nothing outside tests.
