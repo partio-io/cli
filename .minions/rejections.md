@@ -1199,3 +1199,35 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3284`
 - reason: `irrelevant`
 - note: Widens the env allowlist Entire applies when it runs external plugin commands such as `entire stream`. Partio has no plugin or external-command mechanism and no env filter; a grep of the Go tree for plugin and CLAUDECODE finds nothing outside tests.
+
+## Keep a moved OpenCode session's edits from tagging an unrelated commit in another worktree
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3289 and entireio-cli-pulls #3288`
+- reason: `irrelevant`
+- note: Fixes Entire's OpenCode plugin, which records which worktree each edit/write/patch tool ran in, so file-name matches across worktrees stop linking a human commit to a moved session. Partio has no OpenCode integration (internal/agent holds only claude and codex) and does not match agent tool edits to commits by file name: post-commit takes the commit's own files and the latest session JSONL for the repo.
+
+## Resolve `sh` on Windows by full PATH lookup in the OpenCode and Pi hook plugins
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3287`
+- reason: `irrelevant`
+- note: Hardens the TypeScript plugins Entire installs into OpenCode and Pi, which spawn `sh` from the repo directory. Partio installs no agent plugins or extensions; it runs only as git hooks (internal/git/hooks), and has no OpenCode or Pi support.
+
+## Filter `entire search` trail results by the parent trail's open/closed status
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3292`
+- reason: `irrelevant`
+- note: Changes a filter of Entire's hosted trail search. Partio has no trails and no search command; cmd/partio holds no such feature, and a grep for "trail" over the Go tree finds only commit trailers.
+
+## Dependabot bumps of Go dependencies and the aws-actions/configure-aws-credentials action
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3290 and #3291`
+- reason: `irrelevant`
+- note: Version bumps of Entire's own dependencies and CI actions. They propose no behaviour, and Partio's dependencies (cobra, google/uuid) are its own to bump.
