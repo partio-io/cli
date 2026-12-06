@@ -1239,3 +1239,11 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3294`
 - reason: `irrelevant`
 - note: Removes Entire's dead `UntrackedFilesAtStart` session-state field, which every hook decoded for every session. Partio never had it: its session state (internal/session/session.go) holds only id, agent, state, start and end times, branch, source dir, agent PID and capture markers, and no non-test Go file runs `git ls-files`.
+
+## Make `enable --force` reinstall the installed agents when there is no TTY
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3295`
+- reason: `irrelevant`
+- note: Fixes Entire's non-interactive `enable --force`, which printed an agent-selection message and left stale hooks in place. Partio's `enable` (cmd/partio/enable.go) has no `--force` flag, no TTY prompt and no agent selection, and it always reinstalls the git hooks. It is already the idempotent repair step that `status` and `doctor` point to.
