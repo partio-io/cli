@@ -1231,3 +1231,11 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3290 and #3291`
 - reason: `irrelevant`
 - note: Version bumps of Entire's own dependencies and CI actions. They propose no behaviour, and Partio's dependencies (cobra, google/uuid) are its own to bump.
+
+## Stop recording the untracked files present at session start in session state
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3294`
+- reason: `irrelevant`
+- note: Removes Entire's dead `UntrackedFilesAtStart` session-state field, which every hook decoded for every session. Partio never had it: its session state (internal/session/session.go) holds only id, agent, state, start and end times, branch, source dir, agent PID and capture markers, and no non-test Go file runs `git ls-files`.
