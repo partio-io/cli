@@ -1255,3 +1255,11 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3296 (the repo list column and the remote helper; the root-commit diff idea from the same PR was filed as #858)`
 - reason: `irrelevant`
 - note: Both parts serve Entire's hosted repositories: a `repo list --show-object-format` column and a git remote helper for `entire://` remotes. Partio has no hosted repos, no `repo` command and no remote helper; it pushes the checkpoint branch to the user's own remote with plain `git push` (internal/hooks pre-push).
+
+## Report a pinned `checkpoint push <id>@<commit>` as changed, not uploaded, when divergence recovery delivers a rewritten commit
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3297`
+- reason: `irrelevant`
+- note: Concerns the outcome Entire reports for a pinned checkpoint push after its non-fast-forward recovery replays local commits onto the remote tip; Entire's maintainer answered that the behavior is by design. Partio has neither half of it: cmd/partio has no checkpoint push command and no `<id>@<commit>` pin, and the only checkpoint push is pre-push's plain `git.PushBranch("origin", git.CheckpointBranch)` (internal/hooks/prepush.go, internal/git/push_branch.go), which logs a warning on rejection and never fetches, replays or rewrites a commit. There is no recovered hash whose status could be misreported.
