@@ -1247,3 +1247,11 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3295`
 - reason: `irrelevant`
 - note: Fixes Entire's non-interactive `enable --force`, which printed an agent-selection message and left stale hooks in place. Partio's `enable` (cmd/partio/enable.go) has no `--force` flag, no TTY prompt and no agent selection, and it always reinstalls the git hooks. It is already the idempotent repair step that `status` and `doctor` point to.
+
+## Show each Entire repo's object format in `repo list`, and advertise `object-format` from the git-remote-entire helper
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3296 (the repo list column and the remote helper; the root-commit diff idea from the same PR was filed as #858)`
+- reason: `irrelevant`
+- note: Both parts serve Entire's hosted repositories: a `repo list --show-object-format` column and a git remote helper for `entire://` remotes. Partio has no hosted repos, no `repo` command and no remote helper; it pushes the checkpoint branch to the user's own remote with plain `git push` (internal/hooks pre-push).
