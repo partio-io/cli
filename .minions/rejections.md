@@ -1263,3 +1263,27 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-issues #3297`
 - reason: `irrelevant`
 - note: Concerns the outcome Entire reports for a pinned checkpoint push after its non-fast-forward recovery replays local commits onto the remote tip; Entire's maintainer answered that the behavior is by design. Partio has neither half of it: cmd/partio has no checkpoint push command and no `<id>@<commit>` pin, and the only checkpoint push is pre-push's plain `git.PushBranch("origin", git.CheckpointBranch)` (internal/hooks/prepush.go, internal/git/push_branch.go), which logs a warning on rejection and never fetches, replays or rewrites a commit. There is no recovered hash whose status could be misreported.
+
+## Add ZCode (zai-org/ZCode) as a built-in agent with hooks, transcript capture and resume
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3302 and entireio-cli-pulls #3305`
+- reason: `irrelevant`
+- note: A request, and the PR that answers it, to add one more third-party agent to Entire by installing hooks into ZCode's `.zcode/config.json` and reading its SQLite session store. Like Muse Code (entireio-cli-issues #1912, logged above), this is a new integration, not a feature to adapt: Partio registers only `claude-code` and `codex` (internal/agent/claude/register.go, internal/agent/codex/register.go), installs no agent hooks (`partio _hook` dispatches only pre-commit, post-commit and pre-push in cmd/partio/hook.go), and nothing in this tree documents ZCode's session format to base a detector on.
+
+## Session intent: chain-free echo wording, tool-hook delivery, on-by-default with a banner, and an exported reader for the live sessions API
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3298, #3299, #3303 and #3304`
+- reason: `irrelevant`
+- note: Four follow-ups to Entire's session-intent feature, which an earlier run logged as irrelevant (entireio-cli-pulls #3252 and the shortened-instruction entry above). Each rests on Entire injecting a per-turn instruction into the agent's context and parsing the echoed `Entire-Session-Intent` line from its transcript, or on its hosted live sessions API. Partio injects nothing into agent prompts and has no session-intent setting: a grep of the Go tree for SessionIntent and session_intent still finds nothing, and `partio _hook` handles only git hooks (cmd/partio/hook.go).
+
+## Dependabot bump of charm.land/glamour/v2, ogen-go/ogen and golang.org/x/crypto
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3306`
+- reason: `irrelevant`
+- note: A version bump of Entire's own Go dependencies. It proposes no behaviour, and Partio uses none of glamour or ogen; its dependencies (cobra, google/uuid) are its own to bump.
