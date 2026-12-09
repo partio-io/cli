@@ -1303,3 +1303,61 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3308`
 - reason: `irrelevant`
 - note: Makes Entire's `entire auth status` report whether an `ENTIRE_TOKEN` bearer or stored login is a user or a service account, from its `/me` endpoint and the JWT subject. Partio has no login, no account and no `auth` command (cmd/partio lists none), and no Go file in cmd or internal parses a JWT; it talks to no Partio service.
+
+## Keep option writers from claiming a repository: don't write `enabled` into a settings file that did not have it
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3319`
+- reason: `premise-failed`
+- claim: Partio's settings writers load the settings file into the config struct and save the whole struct back, so writing one option also writes `"enabled": true` into a file that never had it [evidence: `internal/config/save.go` updateSettingsFile]
+- verdict: `fails`
+- found: `updateSettingsFile` reads the file into a `map[string]json.RawMessage`, lets the caller set only its own key, and writes the map back; a missing file starts from an empty map. Its two callers, `SaveRepoSetting` (writes one key, from internal/hooks/commit_linking.go) and `SaveGlobalStrategyOptions` (writes only `strategy_options`, from cmd/partio/enable.go), never add `enabled`. The other half of the PR, the org-rule remotes warning outside a repo, concerns Entire's `enable --global --org`, which Partio does not have.
+
+## Pin agent user hooks to one absolute `entire` binary under global enable
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3314`
+- reason: `irrelevant`
+- note: Rewrites Entire's user-level Claude Code, Codex, OpenCode and Pi hooks to call a pinned binary recorded by `entire enable --global`. Partio installs no agent hooks (`partio _hook` dispatches only git hooks in cmd/partio/hook.go) and has no global enable; for its git hooks it already offers an absolute-path shim (`hookScriptAbsolute` in internal/git/hooks/hooks.go, chosen in cmd/partio/enable.go).
+
+## Service account gets a 500 adding a trail attachment
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3316`
+- reason: `irrelevant`
+- note: A server-side failure of Entire's hosted trail attachments API for service-account tokens. Partio has no trails, attachments, service accounts or hosted API; cmd/partio has no `trail` command.
+
+## Session intent: sender gates and follow-ups (resume race, Codex end owner, last-seen handle)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3312 and #3318`
+- reason: `irrelevant`
+- note: Further follow-ups to Entire's session-intent feature (see the session-intent entries above). They gate when the detached sender POSTs intents to Entire's API. Partio injects nothing into agent prompts and has no session-intent sender; a grep of the Go tree for SessionIntent and session_intent finds nothing.
+
+## Explain a detached `/gh/` mirror moved to a native repository instead of repointing the remote
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3309`
+- reason: `irrelevant`
+- note: Concerns `entire repo remote add` and `git-remote-entire` when Entire's hosted core reports a moved repository. Partio has no hosted repositories, no `repo` command and no git remote helper.
+
+## Toolchain and dependency bumps (Go 1.27.5, go-git main, x/ modules, glamour, ogen)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3311 and #3315`
+- reason: `irrelevant`
+- note: Version bumps of Entire's own toolchain and dependencies. They propose no behaviour, and Partio depends on none of go-git, glamour or ogen; its toolchain and dependencies (cobra, google/uuid) are its own to bump.
+
+## Test-only hardening: parallel-safe HTTP clients, git test isolation, guard scanner skipping nested worktrees, Claude e2e dialog footer
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3317, #3320 and #3321`
+- reason: `irrelevant`
+- note: Changes to Entire's test suites and e2e harness, with no production behaviour. Partio has no e2e directory or tmux-driven Claude harness (no Go file matches "trust this folder" or "Enter to confirm"), and none of the packages these PRs touch (gitrepo guard, HTTP API client, wizard form harness) exist in this tree.
