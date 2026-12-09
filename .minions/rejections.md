@@ -1287,3 +1287,19 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3306`
 - reason: `irrelevant`
 - note: A version bump of Entire's own Go dependencies. It proposes no behaviour, and Partio uses none of glamour or ogen; its dependencies (cobra, google/uuid) are its own to bump.
+
+## Filter `project agent run list` by trail and change, and show each run's HEAD commit
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3307`
+- reason: `irrelevant`
+- note: Adds `--trail` and `--change` filters and a HEAD column to Entire's `entire project agent run list`, which pages through agent runs from Entire's hosted API. Partio has no hosted projects, agent runs, trails or changes: cmd/partio has no `project` or `run` command, and its checkpoints live on a local orphan branch read with git plumbing.
+
+## Show the authenticated account type and id in `auth status`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3308`
+- reason: `irrelevant`
+- note: Makes Entire's `entire auth status` report whether an `ENTIRE_TOKEN` bearer or stored login is a user or a service account, from its `/me` endpoint and the JWT subject. Partio has no login, no account and no `auth` command (cmd/partio lists none), and no Go file in cmd or internal parses a JWT; it talks to no Partio service.
