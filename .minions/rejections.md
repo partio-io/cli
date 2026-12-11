@@ -1361,3 +1361,63 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3317, #3320 and #3321`
 - reason: `irrelevant`
 - note: Changes to Entire's test suites and e2e harness, with no production behaviour. Partio has no e2e directory or tmux-driven Claude harness (no Go file matches "trust this folder" or "Enter to confirm"), and none of the packages these PRs touch (gitrepo guard, HTTP API client, wizard form harness) exist in this tree.
+
+## User-level redaction rules applied on top of each repository's rules
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3342`
+- reason: `premise-failed`
+- claim: Partio lets users configure their own redaction rules in repository settings, so a user-level rule set could be layered on top of them [evidence: `internal/config/config.go` (`RedactOptions`), `internal/redact/patterns.go`]
+- verdict: `fails`
+- found: `RedactOptions` holds only `Enabled`, `EntropyThreshold` and `EntropyMinLength`; there is no field for custom patterns, PII categories or scanners, and every rule in `patterns` is a built-in `regexp.MustCompile`. There is no repository rule set for a user layer to sit on. User-defined rules are still only a proposal (partio-io/cli#267, open), and `config.Load` does not even merge the `redact` key today (partio-io/cli#835, open). A user-level layer belongs with #267 once it lands.
+
+## Still write the checkpoint a trailer names when the agent transcript cannot be read
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli changelog 0.13.7 (#3082)`
+- reason: `premise-failed`
+- claim: When the agent's transcript cannot be read, Partio's post-commit writes no checkpoint, so a commit trailer can name a checkpoint that was never written [evidence: `internal/hooks/postcommit.go`]
+- verdict: `fails`
+- found: A `FindLatestSession` error is only logged ("post-commit: could not read agent session") and leaves `sessionData` nil. Post-commit then goes on: it amends the trailers, builds the checkpoint from the commit diff and metadata, and writes it; the `if sessionData != nil` blocks only skip the session fields. A readable-transcript failure already yields a checkpoint without a transcript, which is the behaviour the source added.
+
+## Global enable follow-ups: homeless sessions, bare-clone roots, user-cache logs, committed checkpoint_remote
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3322, #3329, #3330, #3331, #3332, #3335 and #3341; entireio-cli changelog 0.13.7 (#2030, #3223)`
+- reason: `irrelevant`
+- note: All of these refine Entire's `entire enable --global`, which installs agent hooks at user level so they fire in any directory: sessions started outside a repository, hooks fired from a bare-clone root, logs of unclaimed repositories, the stored transcript copy after `git worktree move`, and the ownership gate for a committed `checkpoint_remote`. Partio installs git hooks per repository only (internal/git/hooks), has no user-level agent hooks, no global enable, no stored per-worktree transcript copy and no checkpoint_remote setting; a grep of cmd and internal for global_enable, checkpoint_remote and is-bare finds nothing.
+
+## Session intent follow-ups: outdated-hook warning, per-person opt-out, removing sent intents, test cleanup of detached senders
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3333, #3337, #3339 and #3344`
+- reason: `irrelevant`
+- note: More follow-ups to Entire's session-intent feature (see the earlier session-intent entries). Partio injects nothing into agent prompts, installs no PostToolUse hook and has no intent sender; a grep of the Go tree for intent finds only an unrelated comment in internal/redact/redact.go.
+
+## Factory Droid Workers ending without Stop, and a live adapter for Codex response_item rollouts
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3327 and #3343`
+- reason: `irrelevant`
+- note: Both concern Entire's agent-hook turn lifecycle and its live transcript streaming. Partio supports only Claude Code and Codex detectors (internal/agent/claude, internal/agent/codex), has no Droid integration, no SessionStart/SessionEnd/Stop agent hooks and no live stream; it reads the session file once in post-commit.
+
+## Hosted-product, test and dependency changes: trail search, repo references, auth examples, e2e diagnostics, changelog, dependency bumps
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3323, #3324, #3325, #3326, #3328, #3334, #3336 and #3340`
+- reason: `irrelevant`
+- note: `entire search` trail results, `et/`/`gh/` repository references, `us.auth.entire.io` examples, Copilot token-ledger and control-plane login e2e tests, the 0.13.7 changelog PR, and glamour/ogen/goldmark bumps. Partio has no hosted repositories, search, auth or token ledger, and depends on none of those modules.
+
+## entireio changelog 0.13.7: bullets already judged as pulls
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli changelog 0.13.7 (#3212, #3215, #3226, #3245, #3252, #3256, #3258, #3259, #3274, #3276, #3278, #3279, #3280, #3283, #3284, #3287, #3296, #3299, #3303, #3304, #3307, #3308, #3309, #3311, #3314, #3317, #3318, #3319, #3320, #3321, #3164)`
+- reason: `irrelevant`
+- note: Every one of these bullets cites a PR that already has an entireio-cli-pulls entry in this log or became a proposal on an earlier run. The other 0.13.7 bullets are recorded in their own entries above, or were duplicates: the trailing-content settings bullet (#3310) is already proposed as partio-io/cli#839, and the "missing from this clone" bullet (#3286) as partio-io/cli#855.
