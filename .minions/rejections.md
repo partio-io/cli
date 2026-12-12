@@ -913,3 +913,535 @@ this file is the only record that the idea was seen at all.
 - claim: Partio lets users configure custom redaction rules that are compiled at runtime and can therefore end up inactive [evidence: `internal/config/config.go` (`RedactOptions`), `internal/redact/patterns.go`]
 - verdict: `fails`
 - found: `RedactOptions` holds only `Enabled`, `EntropyThreshold` and `EntropyMinLength`; no config field takes user patterns, and `grep -rn custom internal/redact internal/config` finds nothing. Every rule in `internal/redact/patterns.go` is a built-in `regexp.MustCompile`, so no rule can fail to compile silently at runtime. There are no custom rules to go inert. User-defined rules are still only a proposal (partio-io/cli#267, open), and this check belongs with that work once it lands.
+
+## Strip terminal control sequences from agent provenance in the `entire experts` output
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3249`
+- reason: `irrelevant`
+- note: The pull request was closed unmerged ("wrong thing"), and it hardens Entire's `experts` command and TUI, which Partio has no counterpart for: the root command in cmd/partio/main.go registers version, enable, disable, status, _hook, doctor, reset, clean, rewind, resume, prune, cleanup-sessions, explain and sync-fork. Escape-sequence stripping of agent output in general is already proposed in partio-io/cli#849.
+
+## Make the `entire agent-help` plugin list follow real plugin delegation and stop refetching mismatched manifests
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3250`
+- reason: `irrelevant`
+- note: A follow-up to #3244 on Entire's plugin manifests, `PATH` resolution of `entire-<name>` binaries and the `agent-help` command. Partio has no plugin system and no agent-help command (see the command list in cmd/partio/main.go), so neither the shadowing rules nor the manifest backfill have anything to apply to.
+
+## Wait for a native repo to reach the control-plane directory listing in an e2e test
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3251`
+- reason: `irrelevant`
+- note: Fixes a flaky end-to-end test against Entire's hosted control plane and native git mirror. Partio has no hosted backend or control plane; it stores checkpoints on a local orphan branch and pushes it with plain git.
+
+## Ask the agent every turn to echo an `Entire-Session-Intent` line and record it in the transcript
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3252`
+- reason: `irrelevant`
+- note: The feature rests on per-turn context injection from agent lifecycle hooks: Entire writes a prompt into the agent's context at each turn start, then parses the echoed line out of its own compact transcript format. Partio installs no agent hooks and injects nothing into an agent's context; `partio _hook` dispatches only pre-commit, post-commit and pre-push (cmd/partio/hook.go), and a grep of the Go tree for UserPromptSubmit, SessionStart or additionalContext finds nothing. There is no injection point to carry the request.
+
+## Emit opt-in telemetry for completed plugin installs and add the plugin version to execution events
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3253`
+- reason: `irrelevant`
+- note: Partio has neither plugins nor telemetry: no plugin command is registered in cmd/partio/main.go, and the config in internal/config/config.go has no telemetry setting or sender.
+
+## Bump aws-actions/configure-aws-credentials from 6.3.0 to 6.3.1
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3254`
+- reason: `irrelevant`
+- note: A Dependabot bump in Entire's release and publish workflows, which deploy to AWS. Partio's workflows publish nothing to AWS, and a dependency bump in another product carries no idea.
+
+## Add an interactive `entire setup` wizard and turn bare `entire configure` into a feature toggle menu
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3255`
+- reason: `irrelevant`
+- note: Most of the menu covers what Partio does not have: checkpoint remotes and backends, plugins, skills, summary providers, review profiles, telemetry and Vercel. The part that applies, one command to see and change settings after `partio enable`, is already the open proposal partio-io/cli#157 (`partio configure`), so it was not filed again.
+
+## Inject a per-turn `<entire-anchor …/>` line into the agent context so transcript turns align with checkpoint turn IDs
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3256`
+- reason: `irrelevant`
+- note: Needs agent turn-start hooks that can write into the model context, and a per-turn `TurnID` in session state. Partio has neither: its only hooks are git's pre-commit, post-commit and pre-push (cmd/partio/hook.go), and a grep of the Go tree for TurnID, turn_id or additionalContext finds nothing. Partio takes a checkpoint per commit, not per turn, so there is no turn ID to anchor.
+
+## Keep turn anchor lines in compact transcripts and retain them through hook-context sanitization
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3257`
+- reason: `irrelevant`
+- note: The read side of #3256: it parses the anchors that #3256 injects and keeps them when Entire's Claude Code sanitizer blanks `hook_additional_context`. Partio injects no anchors and has no such sanitizer or compact transcript format; a grep of the Go tree for hook_additional_context finds nothing.
+
+## Merge a whole stack of approved trails with `entire trail merge --stack`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3258`
+- reason: `irrelevant`
+- note: Trails are Entire's hosted review and merge objects, and the flag asks Entire's API to merge a stack server-side. Partio has no trails, no hosted API and no merge command.
+
+## Default repos turned on only by a global enable to the git-refs checkpoint backend
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3259`
+- reason: `irrelevant`
+- note: Picks between Entire's two checkpoint backends (the v1 branch and git-refs) through a precedence chain. Partio has one storage: the orphan branch `partio/checkpoints/v1` (internal/checkpoint/store.go `checkpointBranch`). It has no second backend to choose and no global enable.
+
+## Warn before attach confirms when Entire's server will not link a pushed commit
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3260`
+- reason: `irrelevant`
+- note: Calls Entire's hosted link-check API, which checks the commit author's verified email on an Entire account. Partio has no hosted service, no accounts and no `attach` command (cmd/partio holds none).
+
+## Attach to a teammate's git-refs checkpoint never delivers from a git-branch clone
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3271`
+- reason: `irrelevant`
+- note: A mismatch between Entire's two checkpoint backends during a migration: the write follows the checkpoint's backend and the push follows the clone's. Partio stores every checkpoint on the single branch `partio/checkpoints/v1`, and pre-push pushes that one branch, so the two cannot disagree.
+
+## Read and write checkpoint sessions by their `sessions[]` metadata path, so gapped session folders work
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3264`
+- reason: `irrelevant`
+- note: Fixes writes to checkpoints that hold many sessions in numbered folders with gaps. Partio writes one session per checkpoint, always in folder `0` (internal/checkpoint/write.go builds the tree with a single `0` entry), and never appends a session to an existing checkpoint, so there are no gaps to follow.
+
+## Resolve sharded checkpoint refs through StoredRef across case spellings, and refuse pushes built on a held checkpoint
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3263, #3265, #3266, #3267, #3268`
+- reason: `irrelevant`
+- note: All five handle Entire's git-refs backend, which keeps one ref per checkpoint in lowercase shards, and the loose/packed spelling clashes that case-insensitive disks cause, plus a pre-push refusal for "held" checkpoint versions. Partio keeps every checkpoint in the tree of one branch ref, `partio/checkpoints/v1`, so it has no per-checkpoint refs, no shard spellings and no held versions.
+
+## Replace `externalize_images` and `drop_images` with one `redaction.images` setting
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3262`
+- reason: `irrelevant`
+- note: Merges two of Entire's image-handling settings into one. Partio has no image handling in checkpoints: a grep of internal/config and internal/checkpoint for "image" finds nothing, so there are no old keys to merge.
+
+## Remove the experimental `entire experts` command
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3269`
+- reason: `irrelevant`
+- note: Deletes an Entire command and its cell routing for the hosted API. Partio has no experts command and no hosted API to route to.
+
+## Align native repo names with the Entire server (underscores, leading dot, 100 characters)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3270`
+- reason: `irrelevant`
+- note: Fixes the name grammar of Entire's hosted `repo create` and `repo clone`. Partio hosts no repositories and has no repo commands.
+
+## Redact PII inside markdown underscore emphasis while leaving snake_case identifiers intact
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3261`
+- reason: `premise-failed`
+- claim: Partio's redactor detects PII such as IP addresses, email addresses and phone numbers in transcripts [evidence: `internal/redact/patterns.go`]
+- verdict: `fails`
+- found: The `patterns` list holds secret formats only: AWS keys, GitHub tokens, generic API keys, bearer tokens, private-key headers, Slack, Stripe, SendGrid, Twilio, npm, PyPI and Google keys. With the entropy check in internal/redact/entropy.go, nothing matches an IP, an email or a phone number, so there is no PII matching for markdown emphasis to break. (Proposal #365 already asks for a PII layer.)
+
+## Make the window of `import` for past agent transcripts configurable (`--since`, `--all`)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3272`
+- reason: `premise-failed`
+- claim: Partio has a command that imports past agent transcripts into checkpoints under a fixed age window [evidence: `cmd/partio/main.go` command list, `internal/checkpoint/import.go`]
+- verdict: `fails`
+- found: cmd/partio registers no import command. The only import is `checkpoint.Import`, which copies already-made checkpoints by ID from a fetched fork branch into the local checkpoint branch (used by sync_fork). It reads no agent transcripts and applies no age window, so there is no window to make configurable.
+
+## Changelog 0.13.6 bullets whose pull requests earlier runs already judged
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli 0.13.6 (#3262, #3244, #3250, #3269, #3253, #3261, #3270, #3264, #3263, #3266, #3267, #3198, #3265, #3251, #3207, #3197, #3187, #3196, #3254, #3209)`
+- reason: `irrelevant`
+- note: Each of these bullets restates a pull request that already has its own entry in this log from the pulls source. The release adds nothing new to judge for them.
+
+## Redact international phone numbers and European street lines as PII
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli 0.13.6 (#3065, #3066)`
+- reason: `premise-failed`
+- claim: Partio's redactor matches PII such as phone numbers and street addresses, so its formats can be widened [evidence: `internal/redact/patterns.go`]
+- verdict: `fails`
+- found: `patterns` is "the list of known secret formats, modelled after gitleaks rules": AWS keys, GitHub tokens, generic API keys and similar. `grep -n -i "pii\|phone\|address\|email" internal/redact/*.go` finds nothing outside tests, so there is no phone or address matching to widen. (Proposal #365 already asks for a PII layer.)
+
+## Offer to install the entire-stream plugin when `entire stream` is missing
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli 0.13.6 (#3087)`
+- reason: `irrelevant`
+- note: Concerns Entire's plugin distribution. Partio has no plugin system and no `stream` command.
+
+## Make Codex's SessionStart hook run under PowerShell on native Windows
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli 0.13.6 (#3122)`
+- reason: `irrelevant`
+- note: Fixes the agent-side hook Entire writes into Codex's config. Partio installs no agent hooks: it detects Codex with `pgrep -f codex` (internal/agent/codex/process.go) and reads `~/.codex/sessions`, so there is no SessionStart command line to fix.
+
+## Fix `git-remote-entire` fetches from servers without multi_ack or side-band, and bump dependencies
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli 0.13.6 (#3135, #3041)`
+- reason: `irrelevant`
+- note: #3135 fixes Entire's git remote helper for its hosted repositories; Partio ships no remote helper. #3041 is a dependency bump in Entire's own module.
+
+## Changelog for Entire 0.13.6
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3273`
+- reason: `irrelevant`
+- note: Adds Entire's release notes to its CHANGELOG.md; no code change. The bullets are judged above under the changelog source.
+
+## Rename the project trail description to Intent, and stop `trail watch` when the change merges or closes
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3274, #3276`
+- reason: `irrelevant`
+- note: Both change Entire's hosted trails (`entire trail create/update/watch` over its API and SSE stream). Partio has no trails, no hosted API and no change status to watch.
+
+## Bump ogen-go/ogen to 1.26.0
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3277`
+- reason: `irrelevant`
+- note: A dependency bump for Entire's OpenAPI code generator. Partio does not use ogen; its only dependencies are cobra and google/uuid.
+
+## Keep turn anchors in stored and converted transcripts (re-opened against main)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3278`
+- reason: `irrelevant`
+- note: The same commits as #3257, re-opened because that PR merged into a side branch; this log already skipped #3257 and #3256. Partio injects no turn anchors through agent hooks and has no stored-transcript sanitizer or compact transcript format to carry them.
+
+## Fall back to `ssh-keygen -U` when checkpoint commits are signed with an SSH key type x/crypto cannot parse
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3279`
+- reason: `irrelevant`
+- note: Partio does not sign checkpoint commits. Every `commit-tree` call (internal/checkpoint/write.go, init_branch.go, prune.go, import.go) passes only a tree, a parent and `-m`, and no Go file reads `user.signingKey` or runs `ssh-keygen`, so there is no in-process signer to fall back from.
+
+## Shorten the per-prompt session-intent instruction and show it in `status`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3280`
+- reason: `irrelevant`
+- note: Tunes the text Entire injects into every prompt to make the agent echo an `Entire-Session-Intent` line. Partio injects nothing into agent prompts and has no session-intent setting; a grep of the Go tree for SessionIntent and session_intent finds nothing.
+
+## Use Git's historical filename when `why` and `blame` pick a line's agent session after a rename
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3281`
+- reason: `irrelevant`
+- note: Fixes Entire's line-level `why` and `blame` commands, which parse `git blame --line-porcelain`. Partio has no line-level lookup: its commands are enable, disable, status, rewind, resume, explain (by checkpoint ID), prune, clean, cleanup, reset, sync-fork, doctor and version, and no non-test Go file mentions blame.
+
+## Take the `dispatch --local` fallback subject from the in-window commit
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3282`
+- reason: `irrelevant`
+- note: Fixes Entire's `dispatch` recap generator. Partio has no dispatch or recap command (see cmd/partio).
+
+## Use the shared trail status type in `trail watch`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3283`
+- reason: `irrelevant`
+- note: A refactor of Entire's hosted trail watcher. Partio has no trails.
+
+## Pass coding agents' session markers through the plugin environment allowlist
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3284`
+- reason: `irrelevant`
+- note: Widens the env allowlist Entire applies when it runs external plugin commands such as `entire stream`. Partio has no plugin or external-command mechanism and no env filter; a grep of the Go tree for plugin and CLAUDECODE finds nothing outside tests.
+
+## Keep a moved OpenCode session's edits from tagging an unrelated commit in another worktree
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3289 and entireio-cli-pulls #3288`
+- reason: `irrelevant`
+- note: Fixes Entire's OpenCode plugin, which records which worktree each edit/write/patch tool ran in, so file-name matches across worktrees stop linking a human commit to a moved session. Partio has no OpenCode integration (internal/agent holds only claude and codex) and does not match agent tool edits to commits by file name: post-commit takes the commit's own files and the latest session JSONL for the repo.
+
+## Resolve `sh` on Windows by full PATH lookup in the OpenCode and Pi hook plugins
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3287`
+- reason: `irrelevant`
+- note: Hardens the TypeScript plugins Entire installs into OpenCode and Pi, which spawn `sh` from the repo directory. Partio installs no agent plugins or extensions; it runs only as git hooks (internal/git/hooks), and has no OpenCode or Pi support.
+
+## Filter `entire search` trail results by the parent trail's open/closed status
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3292`
+- reason: `irrelevant`
+- note: Changes a filter of Entire's hosted trail search. Partio has no trails and no search command; cmd/partio holds no such feature, and a grep for "trail" over the Go tree finds only commit trailers.
+
+## Dependabot bumps of Go dependencies and the aws-actions/configure-aws-credentials action
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3290 and #3291`
+- reason: `irrelevant`
+- note: Version bumps of Entire's own dependencies and CI actions. They propose no behaviour, and Partio's dependencies (cobra, google/uuid) are its own to bump.
+
+## Stop recording the untracked files present at session start in session state
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3294`
+- reason: `irrelevant`
+- note: Removes Entire's dead `UntrackedFilesAtStart` session-state field, which every hook decoded for every session. Partio never had it: its session state (internal/session/session.go) holds only id, agent, state, start and end times, branch, source dir, agent PID and capture markers, and no non-test Go file runs `git ls-files`.
+
+## Make `enable --force` reinstall the installed agents when there is no TTY
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3295`
+- reason: `irrelevant`
+- note: Fixes Entire's non-interactive `enable --force`, which printed an agent-selection message and left stale hooks in place. Partio's `enable` (cmd/partio/enable.go) has no `--force` flag, no TTY prompt and no agent selection, and it always reinstalls the git hooks. It is already the idempotent repair step that `status` and `doctor` point to.
+
+## Show each Entire repo's object format in `repo list`, and advertise `object-format` from the git-remote-entire helper
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3296 (the repo list column and the remote helper; the root-commit diff idea from the same PR was filed as #858)`
+- reason: `irrelevant`
+- note: Both parts serve Entire's hosted repositories: a `repo list --show-object-format` column and a git remote helper for `entire://` remotes. Partio has no hosted repos, no `repo` command and no remote helper; it pushes the checkpoint branch to the user's own remote with plain `git push` (internal/hooks pre-push).
+
+## Report a pinned `checkpoint push <id>@<commit>` as changed, not uploaded, when divergence recovery delivers a rewritten commit
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3297`
+- reason: `irrelevant`
+- note: Concerns the outcome Entire reports for a pinned checkpoint push after its non-fast-forward recovery replays local commits onto the remote tip; Entire's maintainer answered that the behavior is by design. Partio has neither half of it: cmd/partio has no checkpoint push command and no `<id>@<commit>` pin, and the only checkpoint push is pre-push's plain `git.PushBranch("origin", git.CheckpointBranch)` (internal/hooks/prepush.go, internal/git/push_branch.go), which logs a warning on rejection and never fetches, replays or rewrites a commit. There is no recovered hash whose status could be misreported.
+
+## Add ZCode (zai-org/ZCode) as a built-in agent with hooks, transcript capture and resume
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3302 and entireio-cli-pulls #3305`
+- reason: `irrelevant`
+- note: A request, and the PR that answers it, to add one more third-party agent to Entire by installing hooks into ZCode's `.zcode/config.json` and reading its SQLite session store. Like Muse Code (entireio-cli-issues #1912, logged above), this is a new integration, not a feature to adapt: Partio registers only `claude-code` and `codex` (internal/agent/claude/register.go, internal/agent/codex/register.go), installs no agent hooks (`partio _hook` dispatches only pre-commit, post-commit and pre-push in cmd/partio/hook.go), and nothing in this tree documents ZCode's session format to base a detector on.
+
+## Session intent: chain-free echo wording, tool-hook delivery, on-by-default with a banner, and an exported reader for the live sessions API
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3298, #3299, #3303 and #3304`
+- reason: `irrelevant`
+- note: Four follow-ups to Entire's session-intent feature, which an earlier run logged as irrelevant (entireio-cli-pulls #3252 and the shortened-instruction entry above). Each rests on Entire injecting a per-turn instruction into the agent's context and parsing the echoed `Entire-Session-Intent` line from its transcript, or on its hosted live sessions API. Partio injects nothing into agent prompts and has no session-intent setting: a grep of the Go tree for SessionIntent and session_intent still finds nothing, and `partio _hook` handles only git hooks (cmd/partio/hook.go).
+
+## Dependabot bump of charm.land/glamour/v2, ogen-go/ogen and golang.org/x/crypto
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3306`
+- reason: `irrelevant`
+- note: A version bump of Entire's own Go dependencies. It proposes no behaviour, and Partio uses none of glamour or ogen; its dependencies (cobra, google/uuid) are its own to bump.
+
+## Filter `project agent run list` by trail and change, and show each run's HEAD commit
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3307`
+- reason: `irrelevant`
+- note: Adds `--trail` and `--change` filters and a HEAD column to Entire's `entire project agent run list`, which pages through agent runs from Entire's hosted API. Partio has no hosted projects, agent runs, trails or changes: cmd/partio has no `project` or `run` command, and its checkpoints live on a local orphan branch read with git plumbing.
+
+## Show the authenticated account type and id in `auth status`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3308`
+- reason: `irrelevant`
+- note: Makes Entire's `entire auth status` report whether an `ENTIRE_TOKEN` bearer or stored login is a user or a service account, from its `/me` endpoint and the JWT subject. Partio has no login, no account and no `auth` command (cmd/partio lists none), and no Go file in cmd or internal parses a JWT; it talks to no Partio service.
+
+## Keep option writers from claiming a repository: don't write `enabled` into a settings file that did not have it
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3319`
+- reason: `premise-failed`
+- claim: Partio's settings writers load the settings file into the config struct and save the whole struct back, so writing one option also writes `"enabled": true` into a file that never had it [evidence: `internal/config/save.go` updateSettingsFile]
+- verdict: `fails`
+- found: `updateSettingsFile` reads the file into a `map[string]json.RawMessage`, lets the caller set only its own key, and writes the map back; a missing file starts from an empty map. Its two callers, `SaveRepoSetting` (writes one key, from internal/hooks/commit_linking.go) and `SaveGlobalStrategyOptions` (writes only `strategy_options`, from cmd/partio/enable.go), never add `enabled`. The other half of the PR, the org-rule remotes warning outside a repo, concerns Entire's `enable --global --org`, which Partio does not have.
+
+## Pin agent user hooks to one absolute `entire` binary under global enable
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3314`
+- reason: `irrelevant`
+- note: Rewrites Entire's user-level Claude Code, Codex, OpenCode and Pi hooks to call a pinned binary recorded by `entire enable --global`. Partio installs no agent hooks (`partio _hook` dispatches only git hooks in cmd/partio/hook.go) and has no global enable; for its git hooks it already offers an absolute-path shim (`hookScriptAbsolute` in internal/git/hooks/hooks.go, chosen in cmd/partio/enable.go).
+
+## Service account gets a 500 adding a trail attachment
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3316`
+- reason: `irrelevant`
+- note: A server-side failure of Entire's hosted trail attachments API for service-account tokens. Partio has no trails, attachments, service accounts or hosted API; cmd/partio has no `trail` command.
+
+## Session intent: sender gates and follow-ups (resume race, Codex end owner, last-seen handle)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3312 and #3318`
+- reason: `irrelevant`
+- note: Further follow-ups to Entire's session-intent feature (see the session-intent entries above). They gate when the detached sender POSTs intents to Entire's API. Partio injects nothing into agent prompts and has no session-intent sender; a grep of the Go tree for SessionIntent and session_intent finds nothing.
+
+## Explain a detached `/gh/` mirror moved to a native repository instead of repointing the remote
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3309`
+- reason: `irrelevant`
+- note: Concerns `entire repo remote add` and `git-remote-entire` when Entire's hosted core reports a moved repository. Partio has no hosted repositories, no `repo` command and no git remote helper.
+
+## Toolchain and dependency bumps (Go 1.27.5, go-git main, x/ modules, glamour, ogen)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3311 and #3315`
+- reason: `irrelevant`
+- note: Version bumps of Entire's own toolchain and dependencies. They propose no behaviour, and Partio depends on none of go-git, glamour or ogen; its toolchain and dependencies (cobra, google/uuid) are its own to bump.
+
+## Test-only hardening: parallel-safe HTTP clients, git test isolation, guard scanner skipping nested worktrees, Claude e2e dialog footer
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3317, #3320 and #3321`
+- reason: `irrelevant`
+- note: Changes to Entire's test suites and e2e harness, with no production behaviour. Partio has no e2e directory or tmux-driven Claude harness (no Go file matches "trust this folder" or "Enter to confirm"), and none of the packages these PRs touch (gitrepo guard, HTTP API client, wizard form harness) exist in this tree.
+
+## User-level redaction rules applied on top of each repository's rules
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3342`
+- reason: `premise-failed`
+- claim: Partio lets users configure their own redaction rules in repository settings, so a user-level rule set could be layered on top of them [evidence: `internal/config/config.go` (`RedactOptions`), `internal/redact/patterns.go`]
+- verdict: `fails`
+- found: `RedactOptions` holds only `Enabled`, `EntropyThreshold` and `EntropyMinLength`; there is no field for custom patterns, PII categories or scanners, and every rule in `patterns` is a built-in `regexp.MustCompile`. There is no repository rule set for a user layer to sit on. User-defined rules are still only a proposal (partio-io/cli#267, open), and `config.Load` does not even merge the `redact` key today (partio-io/cli#835, open). A user-level layer belongs with #267 once it lands.
+
+## Still write the checkpoint a trailer names when the agent transcript cannot be read
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli changelog 0.13.7 (#3082)`
+- reason: `premise-failed`
+- claim: When the agent's transcript cannot be read, Partio's post-commit writes no checkpoint, so a commit trailer can name a checkpoint that was never written [evidence: `internal/hooks/postcommit.go`]
+- verdict: `fails`
+- found: A `FindLatestSession` error is only logged ("post-commit: could not read agent session") and leaves `sessionData` nil. Post-commit then goes on: it amends the trailers, builds the checkpoint from the commit diff and metadata, and writes it; the `if sessionData != nil` blocks only skip the session fields. A readable-transcript failure already yields a checkpoint without a transcript, which is the behaviour the source added.
+
+## Global enable follow-ups: homeless sessions, bare-clone roots, user-cache logs, committed checkpoint_remote
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3322, #3329, #3330, #3331, #3332, #3335 and #3341; entireio-cli changelog 0.13.7 (#2030, #3223)`
+- reason: `irrelevant`
+- note: All of these refine Entire's `entire enable --global`, which installs agent hooks at user level so they fire in any directory: sessions started outside a repository, hooks fired from a bare-clone root, logs of unclaimed repositories, the stored transcript copy after `git worktree move`, and the ownership gate for a committed `checkpoint_remote`. Partio installs git hooks per repository only (internal/git/hooks), has no user-level agent hooks, no global enable, no stored per-worktree transcript copy and no checkpoint_remote setting; a grep of cmd and internal for global_enable, checkpoint_remote and is-bare finds nothing.
+
+## Session intent follow-ups: outdated-hook warning, per-person opt-out, removing sent intents, test cleanup of detached senders
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3333, #3337, #3339 and #3344`
+- reason: `irrelevant`
+- note: More follow-ups to Entire's session-intent feature (see the earlier session-intent entries). Partio injects nothing into agent prompts, installs no PostToolUse hook and has no intent sender; a grep of the Go tree for intent finds only an unrelated comment in internal/redact/redact.go.
+
+## Factory Droid Workers ending without Stop, and a live adapter for Codex response_item rollouts
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3327 and #3343`
+- reason: `irrelevant`
+- note: Both concern Entire's agent-hook turn lifecycle and its live transcript streaming. Partio supports only Claude Code and Codex detectors (internal/agent/claude, internal/agent/codex), has no Droid integration, no SessionStart/SessionEnd/Stop agent hooks and no live stream; it reads the session file once in post-commit.
+
+## Hosted-product, test and dependency changes: trail search, repo references, auth examples, e2e diagnostics, changelog, dependency bumps
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3323, #3324, #3325, #3326, #3328, #3334, #3336 and #3340`
+- reason: `irrelevant`
+- note: `entire search` trail results, `et/`/`gh/` repository references, `us.auth.entire.io` examples, Copilot token-ledger and control-plane login e2e tests, the 0.13.7 changelog PR, and glamour/ogen/goldmark bumps. Partio has no hosted repositories, search, auth or token ledger, and depends on none of those modules.
+
+## entireio changelog 0.13.7: bullets already judged as pulls
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli changelog 0.13.7 (#3212, #3215, #3226, #3245, #3252, #3256, #3258, #3259, #3274, #3276, #3278, #3279, #3280, #3283, #3284, #3287, #3296, #3299, #3303, #3304, #3307, #3308, #3309, #3311, #3314, #3317, #3318, #3319, #3320, #3321, #3164)`
+- reason: `irrelevant`
+- note: Every one of these bullets cites a PR that already has an entireio-cli-pulls entry in this log or became a proposal on an earlier run. The other 0.13.7 bullets are recorded in their own entries above, or were duplicates: the trailing-content settings bullet (#3310) is already proposed as partio-io/cli#839, and the "missing from this clone" bullet (#3286) as partio-io/cli#855.
+
+## Turn-end finalization replaces a mid-turn checkpoint's transcript with a shorter one after compaction
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3351`
+- reason: `irrelevant`
+- note: The loss happens when Entire's turn-end finalization rewrites the transcript of a checkpoint already written mid-turn. Partio has no mid-turn checkpoints and no finalization step: post-commit writes each checkpoint once (internal/hooks/postcommit.go), and the checkpoint Store has no method that rewrites an existing checkpoint's transcript (internal/checkpoint: Write, Import, Prune, InitBranch).
+
+## Global-enable and bare-root follow-ups: linking commits from sessions started outside a repository, case-insensitive repo selectors, hook reinstall order, stored copy in a re-added home
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3345 and #3347`
+- reason: `irrelevant`
+- note: More follow-ups to Entire's `entire enable --global` (see the global enable entry above): user-level agent hooks, sessions homed outside a repository, a personal checkpoint store, bare-clone roots and the stored transcript copy of a session's home. Partio installs git hooks per repository only (internal/git/hooks) and has none of these.
+
+## Entire-native checkpoint remote, stacking trails, and control-plane login e2e diagnostics
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3349, #3350 and #3352`
+- reason: `irrelevant`
+- note: `entire://` checkpoint_remote routing with control-plane preflight, `entire trail create` reusing a parent Trail for stacked branches, and an e2e harness change for a stalled GitHub OAuth login. Partio has no hosted store, no checkpoint_remote setting, no trails and no control-plane login.
