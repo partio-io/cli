@@ -1421,3 +1421,27 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli changelog 0.13.7 (#3212, #3215, #3226, #3245, #3252, #3256, #3258, #3259, #3274, #3276, #3278, #3279, #3280, #3283, #3284, #3287, #3296, #3299, #3303, #3304, #3307, #3308, #3309, #3311, #3314, #3317, #3318, #3319, #3320, #3321, #3164)`
 - reason: `irrelevant`
 - note: Every one of these bullets cites a PR that already has an entireio-cli-pulls entry in this log or became a proposal on an earlier run. The other 0.13.7 bullets are recorded in their own entries above, or were duplicates: the trailing-content settings bullet (#3310) is already proposed as partio-io/cli#839, and the "missing from this clone" bullet (#3286) as partio-io/cli#855.
+
+## Turn-end finalization replaces a mid-turn checkpoint's transcript with a shorter one after compaction
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3351`
+- reason: `irrelevant`
+- note: The loss happens when Entire's turn-end finalization rewrites the transcript of a checkpoint already written mid-turn. Partio has no mid-turn checkpoints and no finalization step: post-commit writes each checkpoint once (internal/hooks/postcommit.go), and the checkpoint Store has no method that rewrites an existing checkpoint's transcript (internal/checkpoint: Write, Import, Prune, InitBranch).
+
+## Global-enable and bare-root follow-ups: linking commits from sessions started outside a repository, case-insensitive repo selectors, hook reinstall order, stored copy in a re-added home
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3345 and #3347`
+- reason: `irrelevant`
+- note: More follow-ups to Entire's `entire enable --global` (see the global enable entry above): user-level agent hooks, sessions homed outside a repository, a personal checkpoint store, bare-clone roots and the stored transcript copy of a session's home. Partio installs git hooks per repository only (internal/git/hooks) and has none of these.
+
+## Entire-native checkpoint remote, stacking trails, and control-plane login e2e diagnostics
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3349, #3350 and #3352`
+- reason: `irrelevant`
+- note: `entire://` checkpoint_remote routing with control-plane preflight, `entire trail create` reusing a parent Trail for stacked branches, and an e2e harness change for a stalled GitHub OAuth login. Partio has no hosted store, no checkpoint_remote setting, no trails and no control-plane login.
