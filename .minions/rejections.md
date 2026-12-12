@@ -1445,3 +1445,27 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3349, #3350 and #3352`
 - reason: `irrelevant`
 - note: `entire://` checkpoint_remote routing with control-plane preflight, `entire trail create` reusing a parent Trail for stacked branches, and an e2e harness change for a stalled GitHub OAuth login. Partio has no hosted store, no checkpoint_remote setting, no trails and no control-plane login.
+
+## Guard against replacing a checkpoint transcript with one that loses saved history, and Stop opting into the guard
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3354 and #3355`
+- reason: `irrelevant`
+- note: The two-part fix for entireio-cli-issues #3351 (see its entry above): a check that a replacement JSONL transcript still contains the saved records before Entire's turn-end Stop rewrites a mid-turn checkpoint. Partio never replaces a stored transcript: post-commit writes each checkpoint once (internal/hooks/postcommit.go), and the only other write path, Store.Import in internal/checkpoint/import.go, leaves a checkpoint already present locally untouched and reports ImportConflict instead.
+
+## Upload the personal checkpoint store to a private hosted repository
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3353`
+- reason: `irrelevant`
+- note: Builds on Entire's personal checkpoint store for sessions started outside a repository (#3345, see the global-enable entries above), adding a `personal_store` user setting, `entire personal-repo set/status/push` and background uploads over `entire://`. Partio has no global enable, no personal store, no hosted repository and no `entire://` remote.
+
+## SSH host aliases bypass per-repository session intent opt-outs
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3356`
+- reason: `irrelevant`
+- note: Concerns Entire's session-intent sharing and its per-repository `disable_session_intent` opt-out keyed by the origin's `gh/owner/repo` identity. Partio has no session intent feature and no user settings keyed by remote identity; a grep of the Go tree for intent finds only an unrelated comment in internal/redact/redact.go and test data in internal/premise.
