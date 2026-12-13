@@ -1469,3 +1469,19 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-issues #3356`
 - reason: `irrelevant`
 - note: Concerns Entire's session-intent sharing and its per-repository `disable_session_intent` opt-out keyed by the origin's `gh/owner/repo` identity. Partio has no session intent feature and no user settings keyed by remote identity; a grep of the Go tree for intent finds only an unrelated comment in internal/redact/redact.go and test data in internal/premise.
+
+## 0.14.0 release PR, session intent opt-outs through SSH aliases, and Entire-native checkpoint repositories
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3358, #3359 and #3360`
+- reason: `irrelevant`
+- note: The 0.14.0 changelog PR (its bullets are judged under the changelog entry below), the fix for entireio-cli-issues #3356 that resolves SSH aliases when matching a per-repository `disable_session_intent` opt-out, and `--checkpoint-remote entire:<owner>/<repo>` routing to a repository on Entire's own cluster. Partio has no session intent, no user settings keyed by remote identity, no hosted store and no checkpoint_remote setting.
+
+## entireio changelog 0.14.0: `entire changelog`, the Fish install script, and bullets already judged as pulls
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli changelog 0.14.0 (#2400, #1891, #3340, #3323, #3337, #3333, #3339, #3347, #3343)`
+- reason: `irrelevant`
+- note: `entire changelog` (#2400) fetches product announcements from entire.com; Partio has no announcement feed. The Fish install-script fix (#1891) has nothing to fix here: `git ls-files` lists no install script or shell completion setup in this tree. The other bullets cite PRs that already have entireio-cli-pulls entries in this log (search, mirror paths, session intent, global enable, Codex response_item streaming). The Codex desktop attach bullet (#2536) became partio-io/cli#861.
