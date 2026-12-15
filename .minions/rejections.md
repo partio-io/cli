@@ -1485,3 +1485,35 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli changelog 0.14.0 (#2400, #1891, #3340, #3323, #3337, #3333, #3339, #3347, #3343)`
 - reason: `irrelevant`
 - note: `entire changelog` (#2400) fetches product announcements from entire.com; Partio has no announcement feed. The Fish install-script fix (#1891) has nothing to fix here: `git ls-files` lists no install script or shell completion setup in this tree. The other bullets cite PRs that already have entireio-cli-pulls entries in this log (search, mirror paths, session intent, global enable, Codex response_item streaming). The Codex desktop attach bullet (#2536) became partio-io/cli#861.
+
+## Trail auto-merge, trail attachment download, and the personal repository ID in cross-repo markers
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3361, #3364 and #3366`
+- reason: `irrelevant`
+- note: `entire trail auto-merge` and `--auto-merge` on trail create/link (#3361), `entire trail attachment download` (#3366), and a `personal_repo_id` field in the marker checkpoint that a session started outside a repository leaves in the repository it commits to (#3364, stacked on #3353, see the personal store entry above). Partio has no trails, no hosted API, no global enable and no personal checkpoint store.
+
+## Public entry point that configures redaction from repository and user settings, failing closed on bad custom rules
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3365`
+- reason: `irrelevant`
+- note: Exports Entire's redaction setup (repo `.entire` redaction settings, `user_redaction`, PII config, scanner settings, `.entire/redactors/` packs) so an external tool can mirror it, and fails closed when a custom rule does not compile. Partio's redaction (internal/redact) has a fixed built-in pattern list compiled with regexp.MustCompile in patterns.go plus an entropy check; it reads no redaction settings, has no user-defined rules and no packs, and lives under internal/, so nothing outside this module can import it.
+
+## Dependency bumps and an auth status test fixture that expired on 2026-12-15
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3362, #3363 and #3367`
+- reason: `irrelevant`
+- note: Dependabot bumps of Entire's Go dependencies and CodeQL actions, and a test-only fix for Entire's `auth status` test whose hard-coded session expiry passed. Partio has no auth status command. A scan of this tree for the same time bomb finds none: the test files that hold 2026-or-later dates (internal/review, internal/premise, internal/github, cmd/minion-review, internal/agent/claude) never read the clock, and none of the code they test calls time.Now (the only clock reads are in internal/session, internal/hooks, internal/checkpoint/prune.go and the minion-review `--night` flag default).
+
+## Pi session intent ends when the Pi session closes
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3368`
+- reason: `irrelevant`
+- note: Follow-up to Entire's session intent feature (see the SSH alias entries above): Pi's `session_shutdown` event now marks the intent ended. Partio has no session intent and no Pi integration; internal/agent holds only the claude and codex detectors.
