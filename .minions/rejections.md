@@ -1517,3 +1517,51 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3368`
 - reason: `irrelevant`
 - note: Follow-up to Entire's session intent feature (see the SSH alias entries above): Pi's `session_shutdown` event now marks the intent ended. Partio has no session intent and no Pi integration; internal/agent holds only the claude and codex detectors.
+
+## Session intent follow-ups: still-here during long turns, opt-out recheck, missed ends, sender spawn and a test fixture
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3369, #3374, #3375 and #3383`
+- reason: `irrelevant`
+- note: Further follow-ups to Entire's session intent feature (see the session intent entries above): a "still here" sent from tool calls (#3369), rechecking the opt-out before a send and retrying missed ends (#3383), skipping a sender over plain HTTP (#3375), and a test fixture that pins `CLAUDE_PROJECT_DIR` (#3374). Partio has no session intent, no intent sender and no hosted API. One side note in #3369 (its installer no longer writes a fresh file over a settings file it cannot read) did apply here and became partio-io/cli#862 together with #3385.
+
+## Claude Code hook check and doctor's add-only repair of Entire's Claude Code settings
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3376 and #3379`
+- reason: `irrelevant`
+- note: Both are about the hooks Entire writes into `.claude/settings.json`. #3379 makes its check read `if` conditions and a linked worktree's legacy local file; #3376 makes `entire doctor` ask once and repair missing hooks without dropping any. Partio installs no Claude Code hooks: a grep for `.claude/settings` and `PostToolUse` in Go sources outside tests finds nothing, and partio only installs git hooks (internal/git/hooks). `partio doctor` (cmd/partio/doctor.go) only reports and edits no file; it ends with "Run 'partio enable' to fix", so there is no unprompted repair to gate.
+
+## First-commit note: no checkpoint trailer on a repository's first commit
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3387`
+- reason: `irrelevant`
+- note: Entire's commit-msg hook prints a note that checkpoints do not exist until after the first commit. Partio has no such gap to explain: its post-commit diffs the first commit of a repository against git's empty tree (internal/git/commit_range.go returns EmptyTree when the commit has no parent), so the root commit is checkpointed like any other.
+
+## Trail phases, Change descriptions, repo-create project picker, service-account mirror paths and bounded Pi accounting
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3370, #3378, #3380, #3381 and #3382`
+- reason: `irrelevant`
+- note: `entire trail` phase filtering (#3382) and Change description show/set (#3381), the repo-create wizard hiding GitHub mirror projects (#3378), service-account grant/revoke on `gh/` mirror paths (#3370), and `ReadPiAccounting` for native Pi transcripts (#3380). Partio has no trails, Changes, hosted projects, service accounts or Pi integration; internal/agent holds only the claude and codex detectors.
+
+## CI pins, control-plane E2E login fixes, a dependency bump, a duplicate time-bomb fix and the 0.14.1 release PR
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3371, #3372, #3373, #3377, #3384 and #3386`
+- reason: `irrelevant`
+- note: `jdx/mise-action` v5 pin (#3371): Partio's workflows do not use mise. GitHub OAuth Authorize button handling in Entire's control-plane E2E login (#3373, #3384): Partio has no login or control-plane tests. A closed duplicate of the auth status expiry fix already logged under #3367 (#3372). The go-keyring bump (#3386): Partio does not depend on go-keyring (go.mod). The changelog PR for 0.14.1 (#3377): its content is judged under the changelog entry below.
+
+## entireio changelog 0.14.1: user-level redaction rules, trail auto-merge and housekeeping already judged as pulls
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli changelog 0.14.1 (#3361, #3342, #3349, #3367, #3371, #3344, #3365)`
+- reason: `irrelevant`
+- note: Every bullet cites a PR that already has an entireio-cli-pulls entry in this log: trail auto-merge (#3361), `user_redaction` in the user settings file (#3342, see "User-level redaction rules applied on top of each repository's rules" above), the hidden `redaction-config` command (#3365), and test and CI housekeeping (#3349, #3367, #3344; #3371 is logged above in this run). None adds anything new for Partio.
