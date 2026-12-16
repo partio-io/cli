@@ -1565,3 +1565,59 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli changelog 0.14.1 (#3361, #3342, #3349, #3367, #3371, #3344, #3365)`
 - reason: `irrelevant`
 - note: Every bullet cites a PR that already has an entireio-cli-pulls entry in this log: trail auto-merge (#3361), `user_redaction` in the user settings file (#3342, see "User-level redaction rules applied on top of each repository's rules" above), the hidden `redaction-config` command (#3365), and test and CI housekeeping (#3349, #3367, #3344; #3371 is logged above in this run). None adds anything new for Partio.
+
+## Entire Stream attach reports Streaming before the receiver acknowledges the first batch
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3392`
+- reason: `irrelevant`
+- note: A status-line timing bug in the separate entire-stream plugin's `attach` command. Partio has no live session streaming, no stream receiver and no viewer link; checkpoints are written after a commit and pushed with git (internal/hooks/postcommit.go, internal/hooks/prepush.go).
+
+## Core spec refresh, auth-go login contexts and removal of the hidden MCP server
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3388, #3390 and #3394`
+- reason: `irrelevant`
+- note: A refresh of Entire's generated core API spec across grant, invite and project commands (#3388), moving saved logins to the shared auth-go contexts package with JWT `sub`-keyed keyring slots and legacy-login migration (#3390), and deleting the hidden `entire mcp` stdio server (#3394). Partio has no login, keyring, hosted API or MCP server: go.mod requires only cobra and uuid, and a grep for `mcp` in Go sources outside tests finds nothing.
+
+## E2E split-commit prompts tell the agent not to commit
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3389`
+- reason: `irrelevant`
+- note: Adds "Do not commit." to the prompts of Entire's agent-driven e2e tests. Partio has no e2e suite that drives a live agent: there is no e2e directory and no `RunPrompt` helper in this tree.
+
+## Claude Code installer warns before rewriting an unreadable hook group
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3391`
+- reason: `irrelevant`
+- note: Follow-up to #3376 (logged above): Entire's installer warns before saving `.claude/settings.json` when a hook group it manages cannot be parsed. Partio writes no Claude Code settings or hooks; it installs only git hooks (internal/git/hooks), as the #3376 entry above records.
+
+## SHA-256 readiness: cross-format checkpoint remotes, ref compare-and-swap zero ids, go-git zero-hash checks and repo create
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3393`
+- reason: `irrelevant`
+- note: The part that applies here, the SHA-1 empty tree id that `commitRange` uses for a root commit (internal/git/git.go `EmptyTree`), is already proposed as partio-io/cli#858, with general SHA-256 support in partio-io/cli#301; it was counted as a duplicate, not logged. The rest does not apply. Partio pushes the checkpoint branch to the same remote as the user's own push (internal/hooks/prepush.go) and has no separate checkpoint remote, so a remote in the other object format already fails the user's push with git's message. Partio uses the git CLI, not go-git, so there are no `plumbing.ZeroHash` comparisons and no in-memory blob hashing. It has no ref compare-and-swap with a hard-coded zero id (a grep for 40 zeros in Go sources outside tests finds nothing), and no `repo create` command.
+
+## Pre-push refuses to send legacy shadow branches
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3395`
+- reason: `irrelevant`
+- note: Entire's pre-push aborts a push that would send its legacy `entire/<commit>-<worktree>` shadow branches, whose snapshots can hold unredacted working-tree files. Partio keeps no shadow branches or working-tree snapshots (a grep for `shadow` in Go sources finds nothing); its only ref is the checkpoint branch `partio/checkpoints/v1`, whose session content is redacted before it is written (internal/hooks/postcommit.go calls redact.SessionFiles).
+
+## Status walk honours .git/info/exclude
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3397`
+- reason: `irrelevant`
+- note: Fixes go-git's worktree status walk, which drops `.git/info/exclude` rules. Partio does not depend on go-git (go.mod requires only cobra and uuid) and runs every git operation through the git CLI (internal/git/git.go `execGit`), which applies info/exclude itself.
