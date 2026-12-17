@@ -1637,3 +1637,35 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-issues #3400`
 - reason: `irrelevant`
 - note: A rounding bug in `tuiutil.FormatDuration` in Entire's `entire review` screen. Partio has no review TUI and no duration formatter: a grep of Go sources outside tests for `FormatDuration`, `Seconds()`, `%.1fs` and `Round(time` finds nothing.
+
+## Per-repository login selection through the `entire.context` git config key
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3401`
+- reason: `irrelevant`
+- note: Lets a repository pick which saved Entire login acts in it (`entire auth switch --this-repo`), with precedence over a machine-wide default and fail-closed resolution in the git remote helper. Partio has no login, saved contexts or hosted service to authenticate against: go.mod requires only cobra and uuid, and it has no auth command or remote helper.
+
+## Every in-repo fetch passes `--no-write-fetch-head`, and explain reuses a recent fetch
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3402`
+- reason: `irrelevant`
+- note: The fix for the issue logged above as `entireio-cli-issues #3399`. Partio's one fetch into a user's repository, in cmd/partio/fetch_fork_branch.go, already passes `--no-write-fetch-head`, and Partio has no background watcher that polls `explain`, so there is no repeated fetch to reuse.
+
+## Turn end records a session intent that the tool hook missed
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3404`
+- reason: `irrelevant`
+- note: Entire publishes a "session intent" to teammates through a Claude Code tool hook, and this change recovers a missed one from the transcript at turn end. Partio has no session intent, publishes nothing to teammates while a session runs, and installs no Claude Code hooks (only git hooks, internal/git/hooks); a grep for `intent` in Go sources finds only an unrelated comment in internal/redact/redact.go.
+
+## `enable --agent` decides telemetry by the interactive rules and records no consent on `--yes`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3406`
+- reason: `irrelevant`
+- note: The part that applies here, refusing to overwrite a target settings file that does not parse, is already proposed as partio-io/cli#862 and was counted as a duplicate, not logged. The rest is about telemetry consent and an `--agent` install path. Partio collects no telemetry (a grep for `telemetry` in Go sources outside tests finds nothing), and `partio enable` has no `--agent` flag or agent hook installer: it writes `.partio/settings.json` before installing git hooks (cmd/partio/enable.go `runEnable`).
