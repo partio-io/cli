@@ -1621,3 +1621,19 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3397`
 - reason: `irrelevant`
 - note: Fixes go-git's worktree status walk, which drops `.git/info/exclude` rules. Partio does not depend on go-git (go.mod requires only cobra and uuid) and runs every git operation through the git CLI (internal/git/git.go `execGit`), which applies info/exclude itself.
+
+## Internal fetches stop rewriting .git/FETCH_HEAD so git pull keeps working
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3399`
+- reason: `irrelevant`
+- note: Entire's `checkpoint explain`, called about once a second by a background watcher, fetches the checkpoint branch from a checkpoint remote without `--no-write-fetch-head`, which breaks a concurrent `git pull`. Partio has no background watcher and no checkpoint remote. Its one fetch into a user's repository, the fork checkpoint fetch in cmd/partio/fetch_fork_branch.go, already passes `--no-write-fetch-head`. The only other fetch, in internal/patchapply/git.go `detach`, runs in a CI job's checkout and reads FETCH_HEAD on purpose to add its worktree.
+
+## Review TUI timer shows "60.0s" for a moment before "1m0s"
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3400`
+- reason: `irrelevant`
+- note: A rounding bug in `tuiutil.FormatDuration` in Entire's `entire review` screen. Partio has no review TUI and no duration formatter: a grep of Go sources outside tests for `FormatDuration`, `Seconds()`, `%.1fs` and `Round(time` finds nothing.
