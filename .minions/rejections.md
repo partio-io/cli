@@ -1669,3 +1669,43 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3406`
 - reason: `irrelevant`
 - note: The part that applies here, refusing to overwrite a target settings file that does not parse, is already proposed as partio-io/cli#862 and was counted as a duplicate, not logged. The rest is about telemetry consent and an `--agent` install path. Partio collects no telemetry (a grep for `telemetry` in Go sources outside tests finds nothing), and `partio enable` has no `--agent` flag or agent hook installer: it writes `.partio/settings.json` before installing git hooks (cmd/partio/enable.go `runEnable`).
+
+## Bump github/codeql-action to 4.39.7 for a token-exposure advisory
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3407`
+- reason: `irrelevant`
+- note: A Dependabot bump of Entire's CodeQL workflow. Partio runs no CodeQL analysis: none of its workflows in .github/workflows (checks, deadcode-audit, doc-minion, e2e-audit, minion, proposal-review, propose, release, research) uses `codeql-action`, and a grep for `codeql` under .github finds nothing.
+
+## Session phase diagram in the architecture docs checked against the state machine by a test
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3408`
+- reason: `irrelevant`
+- note: Redraws a hand-written mermaid diagram of Entire's generated session phase machine and adds a test that ties the doc to the code. Partio has no architecture docs and no diagram to drift: the only Markdown outside testdata is CLAUDE.md and README.md. Its session states (internal/session/state.go: idle, active, ended) are three constants with no transition table or diagram generator to test a doc against.
+
+## `trail resume` preview fetches remote checkpoint refs on demand
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3409`
+- reason: `irrelevant`
+- note: Fixes the preview of Entire's `trail resume` for teammates whose checkpoints live only on the remote under `git-refs` storage. Partio has no trails and no resume command: a grep for `trail` in Go sources finds only config code, and its checkpoints are one orphan branch, not per-checkpoint refs.
+
+## `entire trail unapprove` withdraws a trail approval
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3410`
+- reason: `irrelevant`
+- note: Adds a command that sends a `withdraw` event to Entire's hosted approvals API and reads stored approval events in the review summary. Partio has no trails, approvals or hosted API (go.mod requires only cobra and uuid).
+
+## Claude hooks architecture doc names the lifecycle handlers that exist, checked by a test
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3411`
+- reason: `irrelevant`
+- note: Fixes dead function pointers in Entire's `docs/architecture/claude-hooks-integration.md` and adds a test that each pointer names a declared function. Partio installs no Claude Code hooks (only git hooks, internal/git/hooks) and has no architecture docs. The file names its CLAUDE.md does cite (`find_session_dir.go`, `find_latest_session.go`, `parse_jsonl.go`, `agent/detector.go`) all exist under internal/agent.
