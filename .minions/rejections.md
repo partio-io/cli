@@ -1709,3 +1709,75 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3411`
 - reason: `irrelevant`
 - note: Fixes dead function pointers in Entire's `docs/architecture/claude-hooks-integration.md` and adds a test that each pointer names a declared function. Partio installs no Claude Code hooks (only git hooks, internal/git/hooks) and has no architecture docs. The file names its CLAUDE.md does cite (`find_session_dir.go`, `find_latest_session.go`, `parse_jsonl.go`, `agent/detector.go`) all exist under internal/agent.
+
+## Antigravity transcripts found under a relocated `GEMINI_HOME`, including the ACP brain
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3412`
+- reason: `irrelevant`
+- note: Teaches Entire's Antigravity agent to read `GEMINI_HOME` and the `antigravity-acp/brain` directory. Partio has no Antigravity or Gemini integration: internal/agent holds only the claude and codex detectors, and a grep for `gemini`, `antigravity` or `GEMINI_HOME` in Go sources finds nothing.
+
+## Pin the OpenCode 1 E2E leg to an npm release
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3413`
+- reason: `irrelevant`
+- note: A CI-only pin in Entire's `e2e.yml` for its OpenCode agent tests. Partio has no OpenCode integration (a grep for `opencode` under cmd, internal and .github finds nothing) and no agent E2E matrix in .github/workflows.
+
+## Bump the pinned OpenCode 2 E2E leg to 2.6.3
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3414`
+- reason: `irrelevant`
+- note: Raises the pinned `@opencode/cli` version in Entire's E2E workflow. As for #3413 above, Partio has no OpenCode integration and no OpenCode E2E leg to bump.
+
+## Delegate login-server issuer checks to auth-go when taking the refresh lock
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3415`
+- reason: `irrelevant`
+- note: Refactors Entire's cross-process token refresh lock onto its `auth-go` library. Partio has no login, tokens or auth contexts: go.mod requires only cobra and uuid, and cmd/partio has no login or auth command.
+
+## Retry a trust-root `/.well-known` fetch once on transient failures
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3416`
+- reason: `irrelevant`
+- note: Adds one retry to Entire's cluster and API discovery against its hosted service. Partio talks to no hosted service and does no discovery: a grep for `well-known` in Go sources finds nothing.
+
+## Daily snapshot of GitHub release download counts into PostHog
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3417`
+- reason: `irrelevant`
+- note: A release-metrics workflow and script that send download counts to Entire's PostHog project. Partio collects no telemetry or product analytics: a grep for `posthog` under cmd, internal and .github finds nothing, and no workflow in .github/workflows publishes metrics.
+
+## Unpin OpenCode in the PR and push E2E workflows
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3418`
+- reason: `irrelevant`
+- note: Reverses the pins of #3413 and #3414 above so Entire's E2E jobs fail when OpenCode ships a regression. Partio has no OpenCode integration and no OpenCode E2E legs.
+
+## Session intent overlap check before a session plans
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3419`
+- reason: `irrelevant`
+- note: Builds on Entire's session intent feature (see the session intent entries above): before a session plans, it compares its intent with teammates' published intents and warns about overlap. Partio has no session intent, publishes nothing to teammates while a session runs, and installs no agent hooks that could inject a banner (only git hooks, internal/git/hooks).
+
+## `repo clone` leaves out the checkpoints branch through a negative refspec
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3420`
+- reason: `irrelevant`
+- note: Replaces `git clone` in Entire's `repo clone` with init, remote add, a `^refs/heads/entire/checkpoints/v1` refspec and one fetch, since Entire fetches checkpoints itself through explicit refspecs. Partio has no clone command, and it has no explicit fetch of the checkpoint branch from origin to rely on instead: its only checkpoint fetch is from a fork, in cmd/partio/fetch_fork_branch.go. Excluding the branch from the default fetch would leave a teammate's clone with no copy of the pushed checkpoints at all.
