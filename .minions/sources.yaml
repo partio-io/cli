@@ -7,9 +7,9 @@ sources:
       url: https://github.com/entireio/cli/issues
       type: issues
       repo: entireio/cli
-      last_version: "3405"
+      last_version: "3421"
     - name: entireio-cli-pulls
       url: https://github.com/entireio/cli/pulls
       type: pulls
       repo: entireio/cli
-      last_version: "3420"
+      last_version: "3424"

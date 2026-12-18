@@ -1781,3 +1781,35 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3420`
 - reason: `irrelevant`
 - note: Replaces `git clone` in Entire's `repo clone` with init, remote add, a `^refs/heads/entire/checkpoints/v1` refspec and one fetch, since Entire fetches checkpoints itself through explicit refspecs. Partio has no clone command, and it has no explicit fetch of the checkpoint branch from origin to rely on instead: its only checkpoint fetch is from a fork, in cmd/partio/fetch_fork_branch.go. Excluding the branch from the default fetch would leave a teammate's clone with no copy of the pushed checkpoints at all.
+
+## Trail auto-merge does not fire when all blocking gates pass
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3421`
+- reason: `irrelevant`
+- note: A bug report against Entire's hosted trail service, whose auto-merge fails to merge a Change once its blocking gates pass. Partio has no trails, Changes, gates or merge automation: the Go sources under cmd and internal match "trail" only as part of "trailer" (commit trailers).
+
+## Name the approver when `trail timeline` shows an approval dismissed as stale
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3422`
+- reason: `irrelevant`
+- note: Renders a new `trail_approval_dismissed` entry and actor labels in Entire's `trail timeline` output, which reads Entire's Change timeline API. Partio has no trail commands, no approvals and no hosted timeline API to read.
+
+## Bump `aws-actions/configure-aws-credentials` from 6.3.2 to 6.3.3
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3423`
+- reason: `irrelevant`
+- note: A Dependabot bump of a GitHub Action in Entire's CI. No workflow under .github uses `aws-actions` or `configure-aws`.
+
+## Bump charmbracelet/x/ansi, zalando/go-keyring and golang.org/x/crypto
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3424`
+- reason: `irrelevant`
+- note: A Dependabot bump of Go modules Entire depends on. Partio's go.mod requires only cobra and google/uuid (with mousetrap and pflag indirect), so none of the three modules is in its tree.
