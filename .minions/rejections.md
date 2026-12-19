@@ -1813,3 +1813,51 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3424`
 - reason: `irrelevant`
 - note: A Dependabot bump of Go modules Entire depends on. Partio's go.mod requires only cobra and google/uuid (with mousetrap and pflag indirect), so none of the three modules is in its tree.
+
+## Shorter issue templates with severity labels for triage
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3425`
+- reason: `irrelevant`
+- note: Replaces Entire's own GitHub issue forms with short bug and task templates and `sev:*` / `fix-now` labels for maintainer triage. This is project housekeeping for Entire's repository, not a feature of a tool that captures agent sessions in Git. Partio's .github holds only workflows and has no issue templates to shorten.
+
+## Session phase diagram checked against the state machine by a test (reopened as a new PR)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3426`
+- reason: `irrelevant`
+- note: The same commits as #3408, which is already logged above as irrelevant. The PR says it was closed by mistake and reopened. Partio still has no session phase diagram or transition table: internal/session/state.go holds three state constants, and docs/ holds only minion design notes.
+
+## Claude hooks architecture doc names the lifecycle handlers, checked by a test (reopened as a new PR)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3427`
+- reason: `irrelevant`
+- note: The same commits as #3411, which is already logged above as irrelevant. The PR says it was closed by mistake and reopened. Partio installs only git hooks (internal/git/hooks), no Claude Code hooks, and has no handler doc to keep in step with the code.
+
+## Date GitHub download differences to the day they cover in the PostHog query
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3428`
+- reason: `irrelevant`
+- note: Fixes the documented PostHog SQL for the release download metrics added in #3417 (logged above). Partio collects no download or product metrics: a grep for `posthog` under .github, cmd and internal finds nothing.
+
+## Entire Claude Code plugin: cloud install, `/entire` login, stream tool and a using-entire skill
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3429`
+- reason: `irrelevant`
+- note: A draft that ships a Claude Code marketplace plugin for Entire. Its session-start script installs `entire` and `git-remote-entire` in claude.ai/code sessions and selects a file token store. It also registers `/entire` login and stream commands and adds a skill about Entire repository hosting. The plugin explicitly ships no capture hooks. Everything in it serves Entire's login, token store, hosting and stream service. Partio has none of these: there is no `.claude-plugin` in the tree, and a grep of cmd and internal Go sources for plugin, CLAUDE_CODE_REMOTE or additionalContext finds no runtime code.
+
+## Address PII redaction takes truncated ZIP+4 and any-case unit designators
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3430`
+- reason: `irrelevant`
+- note: A follow-up to Entire's opt-in US address PII rule. Partio's redaction (internal/redact) is a list of secret-format regexes plus an entropy check, and `grep -n -i "address\|zip\|pii" internal/redact/*.go` finds nothing, so there is no address rule to tighten. The request for a PII layer itself is already proposal #365.
