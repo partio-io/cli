@@ -1877,3 +1877,59 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3433`
 - reason: `irrelevant`
 - note: A draft shadow PR that backs one of Entire's trails. It touches only the trail close, merge, auto-merge and working-context commands, the trail API types and the project-trails architecture doc. Partio has no trails: the Go sources under cmd and internal match "trail" only as part of "trailer" (commit trailers).
+
+## Record every commit whose post-commit persisted a checkpoint (`written_by_commits`)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3434`
+- reason: `irrelevant`
+- note: Entire condenses one session checkpoint across several commits and amends, so it adds a list of every commit SHA whose post-commit rewrote that checkpoint. Partio has no such reuse: post-commit mints a fresh ID for each commit (`cpID := checkpoint.NewID()` in internal/hooks/postcommit.go) and stores that commit's post-amend hash in the single `commit_hash` field (internal/checkpoint/checkpoint.go). A Partio checkpoint is written by exactly one commit, so there is no list to keep.
+
+## Claude Code plugin capture as an alternative to user-level hooks, with dedupe between project, user and plugin hooks
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3435`
+- reason: `irrelevant`
+- note: A draft that lets `entire enable --global` capture through a Claude Code plugin instead of user-level hooks, and adds logic so project, user and plugin hooks do not record the same event twice. Partio installs no Claude Code hooks of any scope and ships no plugin. It installs only git hooks (internal/git/hooks) and detects the agent from pre-commit, so there are no competing capture paths to dedupe. The plugin itself was logged as irrelevant under #3429 above.
+
+## `entire import --since` / `--all` (the code for entireio-cli-issues #3272)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3436`
+- reason: `irrelevant`
+- note: This PR implements entireio-cli-issues #3272, which is already in this log as `premise-failed`. cmd/partio registers no import command, and `checkpoint.Import` only copies existing checkpoints from a fork branch, so there is no age window to widen. A transcript import command itself was proposed and closed as not planned (#545).
+
+## Push queued per-checkpoint refs from a git-branch clone
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3437`
+- reason: `irrelevant`
+- note: Fixes a mix of Entire's two checkpoint backends: a git-branch clone writing into a git-refs checkpoint's own ref, which pre-push never sends. Partio has one backend: a single branch under `refs/heads/` (internal/checkpoint/init_branch.go), pushed by pre-push. It has no per-checkpoint refs and no push queue, so nothing can be stranded this way.
+
+## Hook handler doc pointers and session phase diagram checked by tests (lands #3426 and #3427)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3438`
+- reason: `irrelevant`
+- note: Lands the commits of #3426 and #3427 (both already logged above as irrelevant), plus review follow-ups to the same two Entire architecture docs and their tests. Partio still has no Claude Code hook handlers and no session phase state machine to draw, as those entries record.
+
+## Session intent overlap check: 24-hour window and filter out the caller's own sessions
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3439`
+- reason: `irrelevant`
+- note: Tunes Entire's session intent overlap check (logged as irrelevant above): a wider window, and dropping rows owned by the caller's account read from the bearer token. Partio has no session intent, no hosted API and no bearer login.
+
+## Deliver Claude Code cloud checkpoints in git-refs repositories by falling back to the branch
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3441`
+- reason: `irrelevant`
+- note: The Claude Code cloud git proxy rejects pushes to `refs/entire/*`, so Entire switches git-refs repositories to its branch backend inside a cloud session. Partio stores checkpoints only on the `refs/heads/` branch `partio/checkpoints/v1` (internal/checkpoint/init_branch.go), which the PR reports the proxy accepts. It has no ref backend to fall back from. The cloud session identity half of this work (#3440) became partio-io/cli#865.
