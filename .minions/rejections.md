@@ -1861,3 +1861,19 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3430`
 - reason: `irrelevant`
 - note: A follow-up to Entire's opt-in US address PII rule. Partio's redaction (internal/redact) is a list of secret-format regexes plus an entropy check, and `grep -n -i "address\|zip\|pii" internal/redact/*.go` finds nothing, so there is no address rule to tighten. The request for a PII layer itself is already proposal #365.
+
+## Global enable consent: explain and enforce that an agent session's `entire enable` is not a user claim
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3431, #3432`
+- reason: `irrelevant`
+- note: Both refine Entire's global enable (see the global enable entries above). #3431 rewrites the message shown when `entire enable` runs inside an agent session, so a user who typed it with Claude Code's `!` prefix knows to re-run it in their own terminal. #3432 refuses every scoped enable and `entire agent add` from an agent session when the user settings file (global enable, a folder rule, a `repos` entry) decides the repository; it also adds a backstop in the writers of `"enabled": true`. Both leave repositories the user settings do not decide unchanged. Partio has no such user tier. `partio enable` (cmd/partio/enable.go) writes only the repository's `.partio/settings.json` and git hooks, or the stealth options to the global config. It has no global enable, no folder or `repos` rules and no user claim, and it does not check for an agent session, so there is no consent boundary for an agent to bypass.
+
+## `entire trail close` changes, trail auto-merge and trail working context
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3433`
+- reason: `irrelevant`
+- note: A draft shadow PR that backs one of Entire's trails. It touches only the trail close, merge, auto-merge and working-context commands, the trail API types and the project-trails architecture doc. Partio has no trails: the Go sources under cmd and internal match "trail" only as part of "trailer" (commit trailers).
