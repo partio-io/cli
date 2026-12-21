@@ -1933,3 +1933,59 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3441`
 - reason: `irrelevant`
 - note: The Claude Code cloud git proxy rejects pushes to `refs/entire/*`, so Entire switches git-refs repositories to its branch backend inside a cloud session. Partio stores checkpoints only on the `refs/heads/` branch `partio/checkpoints/v1` (internal/checkpoint/init_branch.go), which the PR reports the proxy accepts. It has no ref backend to fall back from. The cloud session identity half of this work (#3440) became partio-io/cli#865.
+
+## Name the `ENTIRE_TOKEN_STORE=file` remedy when no OS keyring service is available
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3442`
+- reason: `irrelevant`
+- note: Maps the D-Bus "org.freedesktop.secrets was not provided" error from Entire's keyring token store to a sentinel that names the file-store remedy. Partio has no login, token store or keyring: go.mod does not require go-keyring, and the keyring items in this log (#3058, #3386, #3390) were skipped for the same reason.
+
+## Count transcript lines in chunks on every prompt
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3444`
+- reason: `irrelevant`
+- note: Speeds up `GetTranscriptPosition`, which Entire's `user-prompt-submit` hook calls on every prompt to record how far the transcript had got. Partio installs only git hooks and has no agent prompt hook: a grep for `prompt-submit`, `UserPromptSubmit` or `TranscriptPosition` in internal/ and cmd/partio finds nothing. It reads the transcript once per commit, in post-commit.
+
+## Link a commit whose hooks overlapped another commit to the checkpoint that took its work
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3445`
+- reason: `irrelevant`
+- note: The fix for entireio-cli-issues #3120 (in the grouped `irrelevant` entry above), built on Entire's prepare-commit-msg stamp records and per-session condensation counts. Partio stamps no trailer at prepare time and condenses no pending work: post-commit generates the checkpoint ID, amends the trailers and writes the checkpoint itself (internal/hooks/postcommit.go). A trailer whose checkpoint write fails is proposed as #815.
+
+## Trail close / change-update commands (shadow PR for an Entire trail)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3446`
+- reason: `irrelevant`
+- note: A draft PR that Entire opened to back one of its trails. It adds `entire trail close` and trail change updates. Partio has no trails or hosted project, and earlier trail entries in this log were skipped for the same reason.
+
+## Copy sessions started outside a repository into the repositories they commit in
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3447`
+- reason: `irrelevant`
+- note: Builds on Entire's global enable and personal store (#3345, logged above). It copies a homeless session into each repository the session commits in and pushes it through a session-copy push queue. Partio has no global enable, no personal store and no push queue: it captures only in repositories where `partio enable` installed hooks.
+
+## Route checkpoint sync to an Entire cluster that mirrors the checkpoint repository
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3449`
+- reason: `irrelevant`
+- note: Resolves mirror placements across Entire's multi-cluster `entire://` hosting so checkpoint fetch and push reach a cluster that mirrors the checkpoint repo. Partio pushes its checkpoint branch to the ordinary git remote in pre-push and has no `entire://` remote, clusters or mirrors.
+
+## Reap orphaned atomic-write temp files and bound the redaction cache
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3450` and `entireio-cli-pulls #3452`
+- reason: `irrelevant`
+- note: Entire's atomic writer leaves `full.jsonl.<hex>.tmp` beside each per-session transcript copy under `.entire/metadata`, and its `.git/entire-redact-cache` keeps whole redacted transcripts. Partio has neither. It keeps no per-session transcript copy and no redaction cache, and it has no temp-then-rename writer: `grep -rn --include='*.go' 'CreateTemp\|\.tmp\|os\.Rename' internal cmd/partio` finds only the hook backup renames in internal/git/hooks and a `MkdirTemp` worktree in internal/patchapply that the minion tooling removes. Its one cache, `processed-commits.json`, is capped at 100 entries and 30 days (internal/hooks/commit_cache.go).
