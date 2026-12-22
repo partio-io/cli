@@ -2005,3 +2005,11 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3456`
 - reason: `irrelevant`
 - note: Stacked on #3447 (logged above as irrelevant). It sends the copy of a session started outside any repository to the repository's `checkpoint_remote`, keyed per forge repo, through Entire's session-copy push worker. Partio has no session copies, no global enable and no push worker, and no `checkpoint_remote` setting: `grep -rn checkpoint_remote internal cmd` finds it only in review testdata, from the old body of proposal #469. Partio pushes its checkpoint branch to the pushed remote from pre-push.
+
+## Support Atlassian's Rovo CLI as an agent
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3457`
+- reason: `irrelevant`
+- note: Asks Entire to capture sessions from a new agent, Rovo CLI. It would plug in either as an external-agent plugin or as a built-in agent driven by Rovo's user-level `eventHooks`. The one fix it asks for in Entire's tree is to its `entire hooks <external-agent>` fallback. Partio has no external-agent protocol and no agent hook commands. It finds sessions by process detection and by session-file discovery for its two built-in agents, `claude-code` and `codex` (internal/agent/*/register.go), and a grep for `rovo` under internal and cmd finds nothing. Earlier requests for new agents (Cursor, Muse Code) were logged the same way. Rovo's transcript format (`session_context.json`) is not in this tree, so there is nothing to ground a premise on.
