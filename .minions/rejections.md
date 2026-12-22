@@ -1989,3 +1989,19 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-issues #3450` and `entireio-cli-pulls #3452`
 - reason: `irrelevant`
 - note: Entire's atomic writer leaves `full.jsonl.<hex>.tmp` beside each per-session transcript copy under `.entire/metadata`, and its `.git/entire-redact-cache` keeps whole redacted transcripts. Partio has neither. It keeps no per-session transcript copy and no redaction cache, and it has no temp-then-rename writer: `grep -rn --include='*.go' 'CreateTemp\|\.tmp\|os\.Rename' internal cmd/partio` finds only the hook backup renames in internal/git/hooks and a `MkdirTemp` worktree in internal/patchapply that the minion tooling removes. Its one cache, `processed-commits.json`, is capped at 100 entries and 30 days (internal/hooks/commit_cache.go).
+
+## Dependabot bumps of Entire's workflow actions and Go modules
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3453`, `#3454` and `#3455`
+- reason: `irrelevant`
+- note: Version bumps in Entire's own tree. #3453 and #3454 bump `actions/create-github-app-token` and `jdx/mise-action`, and no workflow under Partio's .github/workflows uses either action. #3455 bumps bubbletea, charmbracelet/x/ansi, goldmark, go-keyring and golang.org/x/crypto; Partio's go.mod requires only cobra and google/uuid (with mousetrap and pflag indirect), so none of the five modules is in its tree.
+
+## Push session copies to a dedicated checkpoint_remote
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3456`
+- reason: `irrelevant`
+- note: Stacked on #3447 (logged above as irrelevant). It sends the copy of a session started outside any repository to the repository's `checkpoint_remote`, keyed per forge repo, through Entire's session-copy push worker. Partio has no session copies, no global enable and no push worker, and no `checkpoint_remote` setting: `grep -rn checkpoint_remote internal cmd` finds it only in review testdata, from the old body of proposal #469. Partio pushes its checkpoint branch to the pushed remote from pre-push.
