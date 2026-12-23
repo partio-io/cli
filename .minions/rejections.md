@@ -2045,3 +2045,19 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3463`
 - reason: `irrelevant`
 - note: Collects the repairs Entire's doctor offers and asks once instead of after each check. Partio's doctor offers no repairs and asks nothing: cmd/partio/doctor.go reports its checks (`.partio/`, the three hooks, the checkpoint branch) and ends with "Run 'partio enable' to fix." There are no prompts to batch. A deeper doctor mode is already proposed as #661.
+
+## Run the redaction setup before `entire session attach` retries a checkpoint push, so the OPF gate scans it
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3465`
+- reason: `irrelevant`
+- note: Makes Entire's attach retry configure redaction before PrePush, so its OpenAI privacy filter gate does not let queued checkpoint refs through unscanned. Partio has no `attach` command (cmd/partio holds none), no OPF gate and no queued checkpoint refs. A grep for opf and privacy in the Go sources finds nothing. Redaction runs in post-commit through internal/redact before the checkpoint is written, not at push time.
+
+## Unit tests for Entire's checkpoint_tokens helpers
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3466`
+- reason: `irrelevant`
+- note: Adds tests for Entire's `checkpoint_tokens.go` (token metric deltas and token reports). Partio has no checkpoint token report: cmd/partio has no token command, and no file in this tree matches that helper set. Token usage extraction for Partio is already proposed as #223.
