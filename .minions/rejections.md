@@ -2061,3 +2061,51 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3466`
 - reason: `irrelevant`
 - note: Adds tests for Entire's `checkpoint_tokens.go` (token metric deltas and token reports). Partio has no checkpoint token report: cmd/partio has no token command, and no file in this tree matches that helper set. Token usage extraction for Partio is already proposed as #223.
+
+## Link commits to sessions started outside any repository, by the session IDs that nested agents publish in the environment
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3467`
+- reason: `irrelevant`
+- note: Reworks Entire's cross-repo and "homeless" session linking: refs in a personal store, `CrossRepoMarker.HomeRepoID`, `__session_ref` writes on every lifecycle event. Partio has no personal store, no cross-repo markers and no homeless sessions; a grep for homeless and personal in cmd/partio and internal finds only the patch-apply token comments. Partio finds a session launched in a parent directory by walking up from the repo root (`FindSessionDir` in internal/agent/claude/find_session_dir.go). Linking by an agent-published session ID is already proposed as #869.
+
+## Split the slowest test packages over several processes and CI jobs
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3468`
+- reason: `irrelevant`
+- note: Shards Entire's `cmd/entire/cli` and `strategy` packages over `go test -run` processes and a three-job CI matrix, because they hit Go's 10-minute package timeout. This is Entire's own CI layout and test volume; it proposes nothing for Partio's product.
+
+## Speed up the slowest tests in Entire's CI rest job
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3469`
+- reason: `irrelevant`
+- note: Rewrites Entire's `TestGitFetchConnectRounds` with `git fast-import`, parallelises a Codex oracle test and gives `transcript` its own CI job. These are Entire's test-suite timings; nothing here applies to Partio's behaviour.
+
+## Copy a session started outside any repository into the repo it committed in, redacted, with opt-in push
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3470`
+- reason: `irrelevant`
+- note: Builds on Entire's personal store: `entire personal-repo share-copies`, `session_copies` settings, `refs/entire/sessions/*` copy refs and a session-ref push queue. Partio has no personal store and no per-session refs; it writes each checkpoint straight to the `partio/checkpoints/v1` branch in the repo that committed, so there is nothing outside the repo to copy in.
+
+## Let `entire review` leave raw session and checkpoint prompts out of what reviewers see
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3471`
+- reason: `irrelevant`
+- note: Asks for a `--context-mode` (full, summaries, none) on Entire's `entire review`, which feeds checkpoint context to reviewer agents. Partio has no review command: cmd/partio holds no review file, and the only review code in this tree is the repository's own cmd/minion-review tooling, which is not part of the product.
+
+## Move `entire changelog search` matching into a helper (demo PR)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3472`
+- reason: `irrelevant`
+- note: A demo refactor of Entire's `entire changelog search`, marked "not meant to merge". Partio has no changelog command.
