@@ -2013,3 +2013,35 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-issues #3457`
 - reason: `irrelevant`
 - note: Asks Entire to capture sessions from a new agent, Rovo CLI. It would plug in either as an external-agent plugin or as a built-in agent driven by Rovo's user-level `eventHooks`. The one fix it asks for in Entire's tree is to its `entire hooks <external-agent>` fallback. Partio has no external-agent protocol and no agent hook commands. It finds sessions by process detection and by session-file discovery for its two built-in agents, `claude-code` and `codex` (internal/agent/*/register.go), and a grep for `rovo` under internal and cmd finds nothing. Earlier requests for new agents (Cursor, Muse Code) were logged the same way. Rovo's transcript format (`session_context.json`) is not in this tree, so there is nothing to ground a premise on.
+
+## Offer the checkpoint token only to the remote's host through a scoped credential helper
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3459`
+- reason: `irrelevant`
+- note: Replaces the `http.extraHeader` that carried Entire's `ENTIRE_CHECKPOINT_TOKEN` with a credential helper scoped to the remote's host, and stops checkpoint fetches and pushes from recursing into submodules. Partio has no checkpoint token and sets no auth header: pre-push runs one `git push --no-verify <remote> <branch>` (internal/git/push_branch.go) with the user's own git credentials, and `grep -rn --include='*.go' -i 'extraheader\|_TOKEN\|credential' internal cmd/partio` finds only token-count fields and the minion tooling's GH_TOKEN. Its checkpoint commits hold no gitlinks, so there is no submodule to recurse into.
+
+## Let global enable pin a mise-managed binary through mise's `latest` link
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3460`
+- reason: `irrelevant`
+- note: A closed trail PR for Entire's global enable, which pins the `entire` binary path into user-level agent hooks. Partio has no global enable and installs no agent hooks; its git hook scripts are written per repository by `partio enable` (internal/git/hooks). Earlier global-enable PRs in this log were skipped the same way.
+
+## Dependabot bump of golangci-lint-action to v10
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3461`
+- reason: `irrelevant`
+- note: Bumps `golangci/golangci-lint-action` in Entire's lint workflow. No workflow under Partio's .github/workflows uses that action: checks.yml and deadcode-audit.yml install golangci-lint with `go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.12.2`.
+
+## Batch `entire doctor` repair prompts into one multi-select after all checks
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3463`
+- reason: `irrelevant`
+- note: Collects the repairs Entire's doctor offers and asks once instead of after each check. Partio's doctor offers no repairs and asks nothing: cmd/partio/doctor.go reports its checks (`.partio/`, the three hooks, the checkpoint branch) and ends with "Run 'partio enable' to fix." There are no prompts to batch. A deeper doctor mode is already proposed as #661.
