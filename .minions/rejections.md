@@ -2109,3 +2109,11 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3472`
 - reason: `irrelevant`
 - note: A demo refactor of Entire's `entire changelog search`, marked "not meant to merge". Partio has no changelog command.
+
+## Package Entire as a ChatGPT/Codex plugin with a skill that drives read-only `entire` commands
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3473`
+- reason: `irrelevant`
+- note: Adds a `plugins/entire-cli` bundle (plugin.json, branding assets, a zip for OpenAI plugin review) and a SKILL.md that walks an agent through capture status, `entire why` and trail/change-review findings. Partio has no plugin system and no trails or review findings: a grep of cmd and internal for plugin and SKILL.md finds nothing, and the commands registered in cmd/partio/main.go are version, enable, disable, status, hook, doctor, reset, clean, rewind, resume, prune, cleanup-sessions, explain and sync-fork. The one part with a Partio analog, guidance that tells an agent what Partio does and which commands are safe to run, is already the open proposal #501 (`partio agent-help`, which absorbed #588).
