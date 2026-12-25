@@ -2117,3 +2117,11 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3473`
 - reason: `irrelevant`
 - note: Adds a `plugins/entire-cli` bundle (plugin.json, branding assets, a zip for OpenAI plugin review) and a SKILL.md that walks an agent through capture status, `entire why` and trail/change-review findings. Partio has no plugin system and no trails or review findings: a grep of cmd and internal for plugin and SKILL.md finds nothing, and the commands registered in cmd/partio/main.go are version, enable, disable, status, hook, doctor, reset, clean, rewind, resume, prune, cleanup-sessions, explain and sync-fork. The one part with a Partio analog, guidance that tells an agent what Partio does and which commands are safe to run, is already the open proposal #501 (`partio agent-help`, which absorbed #588).
+
+## Benchmark Entire's PII redaction on a PII-dense transcript and compare benchmarks in CI
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3475`
+- reason: `irrelevant`
+- note: Adds a synthetic transcript full of street addresses, emails, phone numbers and IPs to benchmark Entire's PII redaction layer, plus a `mise run bench:alternate` task and an opt-in benchmark workflow. Partio has no PII layer to measure: internal/redact/patterns.go lists only secret patterns (AWS, GitHub, Slack, Stripe, SendGrid, Twilio, npm, PyPI and Google keys, generic API keys, bearer tokens, private-key headers) plus the entropy check, and nothing in internal/redact matches addresses, emails or phone numbers. The mise task and the workflow are Entire's own CI tooling.
