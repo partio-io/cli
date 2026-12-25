@@ -2125,3 +2125,11 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3475`
 - reason: `irrelevant`
 - note: Adds a synthetic transcript full of street addresses, emails, phone numbers and IPs to benchmark Entire's PII redaction layer, plus a `mise run bench:alternate` task and an opt-in benchmark workflow. Partio has no PII layer to measure: internal/redact/patterns.go lists only secret patterns (AWS, GitHub, Slack, Stripe, SendGrid, Twilio, npm, PyPI and Google keys, generic API keys, bearer tokens, private-key headers) plus the entropy check, and nothing in internal/redact matches addresses, emails or phone numbers. The mise task and the workflow are Entire's own CI tooling.
+
+## Bump the charmbracelet/x/ansi Go dependency from 0.12.1 to 0.12.2 (Dependabot)
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3476`
+- reason: `irrelevant`
+- note: A Dependabot version bump of a library Entire's TUI uses. Partio does not depend on it: go.mod and go.sum name no charmbracelet module, since Partio keeps to cobra and google/uuid.
