@@ -2133,3 +2133,11 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3476`
 - reason: `irrelevant`
 - note: A Dependabot version bump of a library Entire's TUI uses. Partio does not depend on it: go.mod and go.sum name no charmbracelet module, since Partio keeps to cobra and google/uuid.
+
+## Emit native create/delete verbs in UpdateRefs so shard-ref renames work in SHA-256 repositories
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3477`
+- reason: `irrelevant`
+- note: Entire's `gitrepo.UpdateRefs` writes go-git's 40-zero hash as the old/new id when its lowercase shard-ref normalization creates or deletes per-checkpoint refs, and SHA-256 git rejects that. Partio has none of this: it stores checkpoints on one branch (refs/heads/partio/checkpoints/v1), not one ref per checkpoint under shard directories, so there is no shard-spelling rename pass. Its update-ref calls (internal/checkpoint write.go, prune.go, init_branch.go, import.go; cmd/partio/fetch_fork_branch.go) pass only real ids or `-d`, and a grep for 40 zeros in non-test Go sources finds nothing. General SHA-256 support is already partio-io/cli#301, as the earlier SHA-256 readiness entry in this log records.
