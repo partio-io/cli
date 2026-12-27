@@ -2141,3 +2141,35 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-issues #3477`
 - reason: `irrelevant`
 - note: Entire's `gitrepo.UpdateRefs` writes go-git's 40-zero hash as the old/new id when its lowercase shard-ref normalization creates or deletes per-checkpoint refs, and SHA-256 git rejects that. Partio has none of this: it stores checkpoints on one branch (refs/heads/partio/checkpoints/v1), not one ref per checkpoint under shard directories, so there is no shard-spelling rename pass. Its update-ref calls (internal/checkpoint write.go, prune.go, init_branch.go, import.go; cmd/partio/fetch_fork_branch.go) pass only real ids or `-d`, and a grep for 40 zeros in non-test Go sources finds nothing. General SHA-256 support is already partio-io/cli#301, as the earlier SHA-256 readiness entry in this log records.
+
+## Disable git config hooks (`hook.<name>.command`) when checking out an untrusted branch into a review worktree
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3478`
+- reason: `irrelevant`
+- note: Hardens Entire's `entire review --target` worktree, which checks out a branch under review, against git 2.54 config hooks that ignore `core.hooksPath`. Partio has no review command and never checks out a branch it does not trust. `partio rewind` and `partio resume` run `git checkout -b` on a commit from the user's own repository (cmd/partio/rewind.go, cmd/partio/resume.go), and the fork sync only fetches the fork's checkpoint branch into a temporary ref and reads it, with no checkout (cmd/partio/fetch_fork_branch.go). The one worktree checkout of a pull request head, in the minion repair tooling (internal/patchapply/git.go), runs that branch's own `make lint` and `make test` on purpose, so disabling its hooks would protect nothing.
+
+## Write create/delete verbs in UpdateRefs so ref creation and deletion work in SHA-256 repositories
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3479`
+- reason: `irrelevant`
+- note: This is the fix for entireio-cli-issues #3477, which this log already records as irrelevant: Entire's go-git `UpdateRefs` writes a 40-zero old or new id, and SHA-256 git rejects it. Partio's update-ref calls (internal/checkpoint write.go, prune.go, init_branch.go, import.go; cmd/partio/fetch_fork_branch.go) pass only real ids or `-d`, and a grep for 40 zeros in non-test Go sources finds nothing. General SHA-256 support is already partio-io/cli#301.
+
+## Show merged and closed trail changes as finished in `entire trail show`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3480`
+- reason: `irrelevant`
+- note: Changes how Entire's hosted trails (server-side change requests with merge gates and review readiness) are displayed once they merge or close. Partio has no trails, no hosted server and no merge gates; cmd/partio has no trail command.
+
+## Add a standalone checkpoint refs store for writers outside a CLI checkout
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3481`
+- reason: `irrelevant`
+- note: Adds `NewStandaloneRefsStore` so Entire's server can write hosted sessions as per-checkpoint refs into its own repository, unsigned and outside the CLI push queue. Partio has no hosted server that persists sessions; checkpoints are written only by the local post-commit hook to the single branch partio/checkpoints/v1 (internal/checkpoint/write.go), and it has no per-checkpoint refs, no commit signing for checkpoints and no push queue to bypass.
