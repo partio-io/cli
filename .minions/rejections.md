@@ -2173,3 +2173,11 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3481`
 - reason: `irrelevant`
 - note: Adds `NewStandaloneRefsStore` so Entire's server can write hosted sessions as per-checkpoint refs into its own repository, unsigned and outside the CLI push queue. Partio has no hosted server that persists sessions; checkpoints are written only by the local post-commit hook to the single branch partio/checkpoints/v1 (internal/checkpoint/write.go), and it has no per-checkpoint refs, no commit signing for checkpoints and no push queue to bypass.
+
+## Skip Claude Code hooks that Devin forwards alongside its own
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3482`
+- reason: `irrelevant`
+- note: Stops Entire's Claude Code agent hooks from recording a turn a second time when the Devin CLI runs them next to its own hooks, and detects this through `DEVIN_PROJECT_DIR` and the external `entire-agent-devin` plugin. Partio installs no agent hooks: it captures sessions from git hooks plus process detection (internal/hooks), so a prompt is never recorded per agent hook event. It has no Devin agent either (internal/agent has only claude and codex) and no external agent plugins, so the double prompt cannot happen here.
