@@ -2181,3 +2181,43 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3482`
 - reason: `irrelevant`
 - note: Stops Entire's Claude Code agent hooks from recording a turn a second time when the Devin CLI runs them next to its own hooks, and detects this through `DEVIN_PROJECT_DIR` and the external `entire-agent-devin` plugin. Partio installs no agent hooks: it captures sessions from git hooks plus process detection (internal/hooks), so a prompt is never recorded per agent hook event. It has no Devin agent either (internal/agent has only claude and codex) and no external agent plugins, so the double prompt cannot happen here.
+
+## Add a `--since YYYY-MM-DD` flag to `entire changelog search`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3483`
+- reason: `irrelevant`
+- note: Filters the output of Entire's own `entire changelog` command, which reads Entire's release notes and product posts, by publication date. Partio has no changelog command (cmd/partio holds no changelog file) and nothing in its domain of git-hook session capture and checkpoints reads release notes.
+
+## Report Codex Cloud caller capture and checkpoint delivery in `entire status`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3484`
+- reason: `irrelevant`
+- note: Adds a Codex Cloud section to Entire's status that shows whether a hosted Codex task's agent hooks (SessionStart, UserPromptSubmit, Stop and others) identified the caller session, using Entire's agent homes and cloud-session code. Partio installs no agent hooks (`partio _hook` dispatches only pre-commit, post-commit and pre-push in cmd/partio/hook.go) and reads Codex sessions only from local .jsonl files (internal/agent/codex/find_session_dir.go), so there is no hosted caller to identify. The adjacent idea of showing whether checkpoints reached the remote in `partio status` is already the open proposal partio-io/cli#598.
+
+## Cursor: keep `timeout`, `failClosed` and prompt hooks when installing hooks into `.cursor/hooks.json`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3485`
+- reason: `irrelevant`
+- note: A bug in Entire's Cursor integration, which rewrites `.cursor/hooks.json` through a struct that knows only `command` and `matcher`. Partio has no Cursor agent (internal/agent holds only claude and codex, and a grep of the non-test Go sources for cursor finds only minion tooling and a JS header parser) and writes no agent hook configuration at all, only git hooks.
+
+## Pi: refuse a SQLite database reported as the session transcript instead of storing it as `full.jsonl`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3486` and `entireio-cli-pulls #3488`
+- reason: `irrelevant`
+- note: Two shapes of one fix for Entire's Pi agent, where a host hands Entire a SQLite file as the transcript path and line-based redaction would corrupt it. Partio has no Pi agent, and no host ever reports a transcript path to it: Partio finds the session itself and takes only files ending in `.jsonl` (internal/agent/claude/find_latest_session.go, internal/agent/claude/find_session_dir.go, internal/agent/codex/find_session_dir.go), so a foreign database cannot reach the checkpoint this way.
+
+## Add Junie (JetBrains' coding agent) as a supported agent
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-issues #3487`
+- reason: `irrelevant`
+- note: A JetBrains Research team offers a Junie integration for Entire that installs hooks into `~/.junie/config.json` and reads Junie's `events.jsonl`. Like Muse Code (entireio-cli-issues #1912) and ZCode, logged above, this is a new third-party integration, not a feature to adapt: Partio registers only `claude-code` and `codex` (internal/agent/claude/register.go, internal/agent/codex/register.go), installs no agent hooks, and nothing in this tree documents Junie's session format or process name to base a detector on.
