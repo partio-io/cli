@@ -2221,3 +2221,19 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-issues #3487`
 - reason: `irrelevant`
 - note: A JetBrains Research team offers a Junie integration for Entire that installs hooks into `~/.junie/config.json` and reads Junie's `events.jsonl`. Like Muse Code (entireio-cli-issues #1912) and ZCode, logged above, this is a new third-party integration, not a feature to adapt: Partio registers only `claude-code` and `codex` (internal/agent/claude/register.go, internal/agent/codex/register.go), installs no agent hooks, and nothing in this tree documents Junie's session format or process name to base a detector on.
+
+## Bump `jdx/mise-action` from 5.6.2 to 5.7.0 in Entire's CI workflows
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3489`
+- reason: `irrelevant`
+- note: A Dependabot bump of a GitHub Action used only in Entire's own CI workflows. Partio's workflows do not use mise-action (a grep of .github for mise finds only the word "premise" in .github/workflows/minion.yml), and the bump changes no product behavior that could be adapted.
+
+## Pi: convert a pi-durable SQLite session file to JSONL instead of refusing it
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3490`
+- reason: `irrelevant`
+- note: Follows up the Pi SQLite guard (entireio-cli-pulls #3486 and #3488, logged above). Entire's Pi agent hooks now read a `@earendil-works/pi-durable` database with modernc.org/sqlite and convert its root conversation to Pi JSONL for the checkpoint. Partio has no Pi agent (internal/agent holds only claude and codex), no host ever reports a transcript path to it, and it takes no SQLite dependency (go.mod has none), so there is no session format here to convert.
