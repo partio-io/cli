@@ -2237,3 +2237,11 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3490`
 - reason: `irrelevant`
 - note: Follows up the Pi SQLite guard (entireio-cli-pulls #3486 and #3488, logged above). Entire's Pi agent hooks now read a `@earendil-works/pi-durable` database with modernc.org/sqlite and convert its root conversation to Pi JSONL for the checkpoint. Partio has no Pi agent (internal/agent holds only claude and codex), no host ever reports a transcript path to it, and it takes no SQLite dependency (go.mod has none), so there is no session format here to convert.
+
+## Bump `jdx/mise-action` from 5.6.2 to 5.7.1 in Entire's CI workflows
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3491`
+- reason: `irrelevant`
+- note: A Dependabot bump that replaces the 5.7.0 bump (entireio-cli-pulls #3489, logged above). The action is used only in Entire's own CI workflows. Partio's workflows do not use mise-action, and the bump changes no product behavior that could be adapted.
