@@ -2245,3 +2245,35 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3491`
 - reason: `irrelevant`
 - note: A Dependabot bump that replaces the 5.7.0 bump (entireio-cli-pulls #3489, logged above). The action is used only in Entire's own CI workflows. Partio's workflows do not use mise-action, and the bump changes no product behavior that could be adapted.
+
+## OpenCode: fix plugin loading, prompt capture, shell intents and hook ordering
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3493`
+- reason: `irrelevant`
+- note: Reworks Entire's generated OpenCode 1 and OpenCode 2 plugins: per-session turn state, loader detection under an inherited `OPENCODE=1`, `shell` intents, and detached hook ordering on Windows. Partio has no OpenCode support (internal/agent holds only claude and codex, and a grep of internal and cmd for "opencode" finds nothing) and installs no agent-side plugin or hooks, so none of this can be adapted. Earlier OpenCode items (entireio-cli-issues #2001, #2014, #1992) are logged above for the same reason.
+
+## Add Grok Build as a built-in agent
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3495`
+- reason: `irrelevant`
+- note: Entire adds `entire enable --agent grok`, which installs Grok hooks and stores Grok's `updates.jsonl` with late-arriving token usage. Like Junie (entireio-cli-issues #3487, logged above), this is a new third-party agent integration built on agent hooks. Partio registers only `claude-code` and `codex` (internal/agent/claude/register.go, internal/agent/codex/register.go), installs no agent hooks, and nothing in this tree documents Grok's session format or process name to base a detector on.
+
+## Ignore Grok Build payloads that arrive through the Claude Code hooks
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3496`
+- reason: `irrelevant`
+- note: Grok Build fires the hooks in `~/.claude/settings.json`, so Entire's Claude Code hook parser now drops payloads whose top-level `hookEventName` is lowercase. Partio installs no Claude Code hooks and parses no hook payloads: it installs only git hooks (internal/git/hooks), and a grep of internal and cmd for `hookEventName` finds nothing. Grok cannot be mistaken for Claude here this way.
+
+## Ship an Entire CLI plugin for Grok Build with consent-gated live streaming
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3497`
+- reason: `irrelevant`
+- note: An agent-side plugin (`/entire` command, skill, and PreToolUse/SessionEnd hooks running a Node script) that drives Entire's setup, login and live streaming from inside Grok. Partio has no Grok support, no login or streaming service, and no agent plugins. Agent-guidance ideas of this kind (skills, agent-help) are already held by the open partio-io/cli issue 501, as logged for the Codex and Claude Code plugin items above.
