@@ -2277,3 +2277,19 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3497`
 - reason: `irrelevant`
 - note: An agent-side plugin (`/entire` command, skill, and PreToolUse/SessionEnd hooks running a Node script) that drives Entire's setup, login and live streaming from inside Grok. Partio has no Grok support, no login or streaming service, and no agent plugins. Agent-guidance ideas of this kind (skills, agent-help) are already held by the open partio-io/cli issue 501, as logged for the Codex and Claude Code plugin items above.
+
+## Normalize renamed `entire-skills:` plugin skill names in skill telemetry
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3498`
+- reason: `irrelevant`
+- note: Entire's skill-invocation telemetry now maps the renamed Claude Code plugin namespace `entire-skills:<leaf>` back to `entire:<leaf>` so adoption metrics stay on one series. Partio emits no telemetry and ships no Claude Code plugin or skills: a grep for `telemetry` in internal/agent, internal/hooks, internal/checkpoint, internal/session and cmd/partio finds nothing. There is no metric to keep continuous.
+
+## Pin the Cursor CLI E2E leg to `cursor-agent` and opt out of the Grok Build switch
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3499`
+- reason: `irrelevant`
+- note: E2E harness change only (e2e/agents/cursor_cli.go): launch `cursor-agent` rather than `agent`, seed `grok-switch-opt-out.json`, and fail on a "Grok Build" banner. Partio has no e2e directory, no Cursor agent integration, and registers only `claude-code` and `codex` (internal/agent/claude/register.go, internal/agent/codex/register.go), so it has no Cursor test leg to pin.
