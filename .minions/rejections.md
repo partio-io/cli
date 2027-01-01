@@ -2293,3 +2293,11 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3499`
 - reason: `irrelevant`
 - note: E2E harness change only (e2e/agents/cursor_cli.go): launch `cursor-agent` rather than `agent`, seed `grok-switch-opt-out.json`, and fail on a "Grok Build" banner. Partio has no e2e directory, no Cursor agent integration, and registers only `claude-code` and `codex` (internal/agent/claude/register.go, internal/agent/codex/register.go), so it has no Cursor test leg to pin.
+
+## Ignore Grok Build sessions that arrive through Cursor's hooks
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3501`
+- reason: `irrelevant`
+- note: Entire's Cursor hook parser now drops a payload when `GROK_SESSION_ID` equals its `conversation_id`, so Grok 2 sessions fired through Cursor's settings are not labelled Cursor. Partio has no Cursor integration and parses no agent hook payloads: it installs only git hooks (internal/git/hooks) and registers only `claude-code` and `codex` (internal/agent/claude/register.go, internal/agent/codex/register.go). Like the Claude Code variant (entireio-cli-pulls #3496, logged above), there is no hook stream here that Grok could be mislabelled in.
