@@ -2317,3 +2317,27 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3503`
 - reason: `irrelevant`
 - note: Draft shadow PR with no description that extends Entire's external agent protocol (cmd/entire/cli/agent/external) and a `hook_repo_below` setup path for Devin Cloud. Partio has no external agent protocol and no Devin integration: it registers only `claude-code` and `codex` (internal/agent/claude/register.go, internal/agent/codex/register.go) through internal/agent/registry.go, and a grep for `devin` in the Go tree finds nothing.
+
+## Bump `jdx/mise-action` from 5.6.2 to 5.8.0 in Entire's CI workflows
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3504`
+- reason: `irrelevant`
+- note: A Dependabot bump that follows the 5.7.x bumps (entireio-cli-pulls #3489 and #3491, logged above), touching only Entire's .github/workflows files. Partio's workflows do not use mise-action (a grep of .github for mise finds only the word "premise"), and the bump changes no product behavior that could be adapted.
+
+## Bump the charmbracelet TUI libraries and `creack/pty` in Entire's go.mod
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3505`
+- reason: `irrelevant`
+- note: A Dependabot group bump of bubbletea, glamour, lipgloss, charmbracelet/x/ansi and creack/pty (go.mod, go.sum only). Partio depends on none of them: a grep of go.mod for bubbletea, glamour, lipgloss, charmbracelet and creack finds nothing, in line with its cobra-plus-uuid dependency rule in CLAUDE.md.
+
+## Update Entire's copyright notice to 2027 in LICENSE and the Windows version metadata
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3506`
+- reason: `irrelevant`
+- note: A year-only change to Entire's LICENSE and the `-copyright` flag in mise-tasks/winversion, with the MIT terms unchanged. It is housekeeping, not a feature. Partio builds no Windows resources (there is no mise-tasks directory or goversioninfo step; the Makefile only runs go build), and its LICENSE (`Copyright (c) 2025 partio-io`) is the project owners' call, not something to adapt from a sibling product.
