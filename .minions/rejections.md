@@ -2341,3 +2341,47 @@ this file is the only record that the idea was seen at all.
 - source: `entireio-cli-pulls #3506`
 - reason: `irrelevant`
 - note: A year-only change to Entire's LICENSE and the `-copyright` flag in mise-tasks/winversion, with the MIT terms unchanged. It is housekeeping, not a feature. Partio builds no Windows resources (there is no mise-tasks directory or goversioninfo step; the Makefile only runs go build), and its LICENSE (`Copyright (c) 2025 partio-io`) is the project owners' call, not something to adapt from a sibling product.
+
+## Filter Grok hook payloads out of Claude Code hooks by matching `GROK_SESSION_ID` to the payload's `session_id`
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3507`
+- reason: `irrelevant`
+- note: Draft shadow PR that tightens `isGrokPayload` in Entire's Claude Code hook lifecycle (cmd/entire/cli/agent/claudecode/lifecycle.go) so Grok turns forwarded through Claude-format hooks are not recorded. Partio installs no agent hooks and parses no hook payloads: it detects agents from git hooks by process and session discovery (internal/hooks/precommit.go), and a grep of internal/ and cmd/partio for `grok` and `hookEventName` finds nothing. Same family as the Grok items logged above (entireio-cli-pulls #3495, #3501).
+
+## Exempt Entire's in-repo `roger-roger` tools from mise's 24h minimum release age
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3508`
+- reason: `irrelevant`
+- note: A mise.toml-only change for Entire's CI/dev tooling. Partio has no mise.toml and no roger-roger tools; it builds with the Makefile and go toolchain only. No product behavior changes.
+
+## Add a Codex (OpenAI Responses API) harness to Entire's self-hosted `project agent serve` review worker
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3509`
+- reason: `irrelevant`
+- note: Draft shadow PR for Entire's self-hosted project-agent worker, which claims review jobs and sends patches to a model API. Partio has no project-agent worker or review service: cmd/partio has no serve/project command, and a grep of internal/ and cmd/partio for `openai` and `agent serve` finds only the Codex detector's doc comment (internal/agent/codex/codex.go). Partio reads Codex transcripts; it never calls a model API.
+
+## Start JSONL transcript scanners with a small buffer instead of allocating the 10 MiB maximum up front
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3510`
+- reason: `premise-failed`
+- claim: Partio's JSONL parsers allocate the scanner's 10 MiB maximum buffer up front, so a small transcript pays a 10 MiB allocation [evidence: `internal/agent/claude/parse_jsonl.go`, `internal/agent/codex/parse_jsonl.go`]
+- verdict: `fails`
+- found: Both parsers already start below the maximum and grow: claude/parse_jsonl.go:38-40 does `buf := make([]byte, 0, 1024*1024)` then `scanner.Buffer(buf, 10*1024*1024)`, and codex/parse_jsonl.go:63 does `scanner.Buffer(make([]byte, 0, 1024*1024), 10*1024*1024)`: a 1 MiB initial capacity, not 10 MiB. The peek helpers (claude/peek_session_id.go, codex PeekSessionID/PeekCWD) use the default 64 KiB scanner. Partio also has no format-sniffing pass that parses a transcript twice the way Entire's compaction does; each parser runs once per commit over the whole file, so the 1 MiB start is not the waste the PR removes.
+
+## Log at WARN instead of DEBUG when an agent-made commit ends with no checkpoint or trailer
+
+<!-- partio:rejection:v1 -->
+
+- source: `entireio-cli-pulls #3511`
+- reason: `premise-failed`
+- claim: When pre-commit detected an active agent but post-commit creates no checkpoint or trailer, Partio logs the outcome only at DEBUG, so the user never sees why [evidence: `grep -n 'slog\.' internal/hooks/postcommit.go`]
+- verdict: `fails`
+- found: Every early exit in post-commit already logs at WARN with a reason: postcommit.go:34 `slog.Warn("post-commit: no checkpoint created", "reason", "no pre-commit state found", ...)`, :48 `"no agent was active during pre-commit"`, :63 `"commit already processed"`, :111 `"session already condensed"`, and :89 `slog.Warn("post-commit: could not read agent session", ...)` when the agent was active but no session could be read. The only DEBUG line on the path is precommit.go:88 "agent running but no session found", and post-commit re-runs FindLatestSession and warns on the same failure. The neighbouring idea (warn when an agent was detected but no session JSONL was found) was already proposed and closed as not planned in #650, the issue that entireio-cli-issues #3494 (which this PR refs) was matched to.
